@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="UTF-8"><title>The Lincoln Cent Collection · 1909–2014</title>
-<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Turn the pages of a Lincoln cent album, from the first Wheat cents to the Union Shield. Explore both sides of 315 positions and the stories behind their dates."><meta name="theme-color" content="#10171a"><link rel="preload" href="first-241.webp" as="image"><link rel="preload" href="first-242.webp" as="image"><link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Scroll from 1909 to 2014 and choose a Lincoln cent. Inspect front and back photographs, enlarge the date and mintmark, and discover the history of each issue."><meta name="theme-color" content="#10171a"><link rel="preload" href="first-241.webp" as="image"><link rel="preload" href="first-242.webp" as="image"><link rel="icon" href="data:,">
 <style>
 :root{--base:#10171a;--ink:#f5efe6;--mut:#bcc2be;--line:#ffffff27;--accent:#f1b891;--ser:Baskerville,'Times New Roman',serif;--sans:'Avenir Next',Arial,sans-serif;--unit:clamp(20px,4vw,90px)}
 *{box-sizing:border-box}
@@ -164,12 +164,182 @@ main{min-height:min(1150px,calc(100svh - clamp(74px,9vh,102px) - 61px));padding-
 @media(max-width:400px){.brand{font-size:17px;letter-spacing:-.7px}.topright{gap:9px}.brand svg{width:21px}}
 @media(max-width:356px){.brand{font-size:16px}}
 @media(prefers-reduced-motion:reduce){#surprise:hover svg{transform:none}}
+
+/* The date scale follows the dimensions of the loupe's edge markings. */
+#years{display:none}
+[data-mode=inspect] #catalog{display:grid;grid-template-columns:clamp(172px,15.7vw,270px) minmax(0,1fr);max-width:2290px;margin:auto;position:relative}
+[data-mode=inspect] #years{
+ --rowHeight:clamp(47px,6.45svh,72px);--pad:clamp(12px,1.6vw,29px);
+ position:sticky;top:0;align-self:start;display:grid;grid-template-rows:auto minmax(0,1fr) auto;
+ height:calc(100dvh - clamp(74px,9vh,102px));max-height:1340px;
+ background:#0d1417;border-right:1px solid var(--line);min-width:0;isolation:isolate
+}
+.yearTop{border-bottom:1px solid var(--line);padding:17px var(--pad) 10px}
+.yearTop>div{display:flex;align-items:baseline;justify-content:space-between;gap:5px}
+.yearTop b{font:24px/1.1 var(--ser);letter-spacing:-.03em}
+#yearTip{font-size:12px;color:#adb8b8;font-variant-numeric:tabular-nums;white-space:nowrap}
+.yearTop label{display:flex;align-items:center;gap:9px;margin-top:6px;color:var(--mut)}
+#yearJump{background:transparent;border:0;min-width:0;width:100%;height:31px;padding:0;font:14px var(--sans);color:var(--ink);appearance:none}
+#yearJump::placeholder{color:#afbcba;opacity:1}
+#yearJump[aria-invalid]{color:#ffc59b;text-decoration:underline dotted}
+#yearScroll{overflow:auto;position:relative;overscroll-behavior-y:contain;scrollbar-width:thin;scrollbar-color:#7c675b transparent;touch-action:pan-y pinch-zoom}
+.yearItem{height:var(--rowHeight);display:flex;gap:clamp(9px,1.05vw,20px);align-items:center;position:relative;color:#c3cfce;text-decoration:none;padding-right:var(--pad);transition:color .15s,background .15s}
+.yearItem:focus-visible{outline-offset:-4px}
+.yearItem[aria-current]{background:#332822;color:#ffcca1;box-shadow:inset 3px 0 #f6ae7b}
+.indexTick{align-self:stretch;width:calc(var(--pad) + 3px);background:repeating-linear-gradient(180deg,transparent 0 calc(100% - 1px),#394448 calc(100% - 1px) 100%) left calc(50% + 0.5px)/6px 20% repeat-y;position:relative}
+.indexTick:after{content:"";position:absolute;top:50%;height:1px;background:#828986;width:60%;left:0}
+.fifth .indexTick:after{width:100%;background:#a8b1ae}
+.yearItem[aria-current] .indexTick:after{width:100%;background:currentColor;height:2px;left:3px}
+.yr{font:clamp(23px,1.65vw,32px)/1 Georgia,serif;letter-spacing:-.04em;font-variant-numeric:lining-nums tabular-nums}
+.yearItem[aria-current] .yr{color:#ffd2ac}
+.pile{margin-left:auto;display:flex;flex-direction:row-reverse;justify-content:flex-start;align-items:center;position:relative;pointer-events:none}
+.pile i,.variants i{display:grid;width:clamp(28px,2.15vw,40px);aspect-ratio:1;position:relative;flex-shrink:0;filter:drop-shadow(-2px 1px 1px #0008)}
+.pile i+i{margin-right:clamp(-25px,-1.48vw,-18px);transition:transform .21s}
+.pile i span,.variants i span{display:block;width:100%;height:100%;background-repeat:no-repeat}
+.yearItem:hover{color:var(--accent);background-color:#28211d}
+.yearItem:hover i:nth-child(2){transform:translateX(-3px)}
+.yearItem:hover i:nth-child(3){transform:translateX(-6px)}
+.yearBase{display:flex;gap:9px;align-items:center;min-height:52px;justify-content:center;font-size:13px;color:#d4dddb;cursor:pointer;border-top:1px solid var(--line)}
+.yearBase input{width:16px;height:16px;margin:0;accent-color:var(--accent);cursor:pointer}
+.yearBase small{font-size:inherit}
+.yearBase input:checked~span{color:var(--accent)}
+#studioCaption{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+[data-mode=inspect] main{padding:clamp(18px,2.7svh,37px) clamp(20px,3.6vw,76px) 24px;display:block;min-height:calc(100dvh - 155px);min-width:0}
+.inspect{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(17px,2.4vh,34px) clamp(20px,3.6vw,74px);align-items:start;max-width:1560px}
+.studyHead{grid-column:1/-1;display:grid;gap:10px clamp(20px,2.5vw,55px);align-items:center;grid-template-columns:auto minmax(0,1fr) auto;border-bottom:1px solid var(--line);padding-bottom:clamp(14px,2vh,28px)}
+.studyHead h1{font:normal clamp(51px,min(5.25vw,9svh),112px)/.99 var(--ser);letter-spacing:-.06em}
+.studyHead h1 span{display:inline-block;margin:0 0 0 .36em;letter-spacing:-.02em;font-size:.5em}
+.studyHead .subtitle{font-size:clamp(13px,1.02vw,16px);margin-top:5px;line-height:1.4;color:#c8d0cf}
+.studyHead .subtitle em{font-style:normal;white-space:nowrap;color:var(--accent)}
+.variants{display:flex;align-items:center;gap:4px clamp(12px,1.7vw,34px);flex-wrap:wrap;justify-content:center}
+.variants a{display:flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;color:var(--mut);font-size:clamp(14px,1.1vw,19px);padding:5px 0;min-height:46px;border-bottom:2px solid transparent;white-space:nowrap}
+.variants a[aria-current]{color:var(--accent);border-color:var(--accent)}
+.variants a:hover{color:var(--ink);border-color:var(--mut)}
+.variants i{width:clamp(27px,2.3vw,43px)}
+.variants.many{display:grid;grid-template-columns:repeat(4,max-content);justify-content:center;column-gap:22px}
+.variants.many a{min-height:36px;font-size:14px}
+.variants.many i{display:none}
+.studyHead .pager{gap:9px}
+.studyHead .arrow{width:44px;height:44px}
+.inspect .plate{align-self:start}
+.inspect .face{width:min(93%,39svh,620px);margin:clamp(14px,2vh,28px) auto;min-width:min(100%,230px)}
+.inspect .detail{aspect-ratio:3.22;max-height:22svh}
+.inspect .tabs{justify-content:flex-start;gap:clamp(9px,1.5vw,33px);margin-top:1px}
+.inspect .actions{gap:0 clamp(10px,1.45vw,30px)}
+.inspect .actions .open{font-size:clamp(12px,1vw,16px);gap:4px}
+.inspect .actions svg{width:15px}
+.studyDetails{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:clamp(20px,3.6vw,74px);border-top:1px solid var(--line);padding-top:clamp(14px,2vh,25px)}
+.studyDetails .note{font-size:clamp(23px,1.75vw,36px);margin-bottom:5px;max-width:none}
+.studyDetails .story{border-top:0;padding:0;grid-column:auto;font-size:clamp(18px,1.45vw,26px)}
+.studyDetails .story strong.eyebrow{font-size:11px}
+.studyDetails p{max-width:48em;line-height:1.44}
+.studyDetails .story span{display:block;text-wrap:pretty}
+.pairWarning{grid-column:1/-1;background:#32261d;color:#ffd3aa;font-size:14px;line-height:1.46;padding:9px 14px;max-width:none}
+[data-mode=inspect] .book{display:none}
+.loadingYears{min-height:65vh;display:grid;place-content:center;justify-items:center;gap:18px;font:32px var(--ser)}
+.loadingYears i{width:92px;display:block;aspect-ratio:1}.loadingYears i span{display:block;width:100%;height:100%}
+@media(min-width:1550px){.yearTop b{font-size:29px}.yearBase,#yearJump{font-size:16px}.yearTop{padding-top:26px}.yearTop label{margin-top:12px}.yearBase{min-height:64px}}
+@media(max-width:1160px){
+ .studyHead{grid-template-columns:auto minmax(0,1fr);gap:8px 14px}.studyHead .pager{display:none}.variants{justify-content:flex-end;column-gap:14px}
+ .variants.many{justify-content:end;column-gap:13px}
+ .variants a{font-size:14px}.variants.many a{font-size:13px}
+ .inspect .face{width:min(93%,40svh,550px)}.inspect .detail{aspect-ratio:2.65}
+ .inspect .tabs{flex-wrap:wrap;gap:0 13px}.inspect .tabs button{font-size:12px}
+}
+@media(max-width:1080px){
+ [data-mode=inspect] #years{height:calc(100dvh - 102px);--pad:12px}
+ .studyHead h1{font-size:53px}.studyHead .subtitle{font-size:13px}
+ .yearTop b{font-size:22px}.yearTop label{margin-top:4px}
+ .yearItem{gap:8px}.indexTick{width:16px}.pile i{width:25px}.yr{font-size:22px}
+ .pile i+i{margin-right:-16px}
+}
+@media(max-width:960px){
+ [data-mode=inspect] #catalog{grid-template-columns:133px minmax(0,1fr)}
+ .yearTop>div{display:block}#yearTip{display:block;margin-top:5px}.yearTop label svg{display:none}
+ .yearTop{padding:14px 10px 8px 13px}#yearJump{font-size:14px}.yearBase{font-size:13px}
+ .studyHead{grid-template-columns:1fr auto;padding-bottom:12px}
+ .studyHead .pager{display:flex;justify-self:end;grid-column:2;grid-row:1}
+ .variants,.variants.many{grid-column:1/-1;justify-content:flex-start;column-gap:19px;row-gap:0}
+ .variants.many{grid-template-columns:repeat(4,max-content)}
+ .inspect .plate .head{align-items:start}.inspect .head>span{font-size:11px}
+ .inspect .detail{aspect-ratio:2.04}.inspect .actions .open{font-size:12px}
+ .inspect .tabs{min-height:83px;align-content:flex-start}
+ .inspect .actions{gap:0 11px}
+ .inspect .actions .open:first-child{width:100%}
+ .inspect .face{min-width:0}
+}
+@media(max-width:735px){
+ [data-mode=inspect] #catalog{grid-template-columns:74px minmax(0,1fr)}
+ [data-mode=inspect] #years{--rowHeight:49px;height:calc(100dvh - 97px)}
+ .yearTop{padding:6px 0;text-align:center}.yearTop b,#yearTip,.pile,.yearBase small{display:none}
+ .yearTop label{margin:0}.yearTop input#yearJump{height:38px;font-size:16px;text-align:center}
+ .yearItem{gap:7px;padding-right:4px}.indexTick{width:10px}.indexTick:after{width:6px}
+ .yr{font-size:18px}.yearBase{flex-direction:column;gap:4px;font-size:11px;min-height:61px}
+ [data-mode=inspect] main{padding:16px 14px 16px}
+ .inspect{gap:12px 14px}.inspect .head{display:block}.inspect .head b{font-size:15px}.inspect .head>span{display:block;margin-top:3px}
+ .studyHead h1{font-size:45px}.studyHead .arrow{width:38px;height:38px}
+ .studyHead .pager{gap:7px}.studyHead{padding-bottom:0;border:0;gap:7px 0}
+ .variants,.variants.many{gap:0 14px;border-block:1px solid var(--line)}
+ .variants i{display:none}.variants.many{display:flex}
+ .variants a,.variants.many a{font-size:13px;min-height:42px}
+ .inspect .actions .open:first-child{white-space:nowrap}
+ .inspect .face{min-width:0;margin-block:13px;width:98%}
+ .inspect .plate .tabs{min-height:78px;gap:0 10px}
+ .inspect .plate .tabs button{min-height:38px;font-size:12px}
+ .inspect .plate .actions .open{min-height:40px}
+ .inspect .detail{aspect-ratio:1.42;max-height:none}
+ .studyDetails{grid-template-columns:1fr;gap:12px;padding:13px 0}
+ .studyDetails .note{font-size:21px}.studyDetails p{font-size:14px}
+ .studyDetails .story{padding-top:12px;border-top:1px solid var(--line);font-size:17px}
+ .studyHead .subtitle{font-size:12px}
+ .studyHead h1 span{display:inline;margin-left:.23em}
+}
+@media(max-width:520px){
+ [data-mode=inspect] #catalog{grid-template-columns:65px minmax(0,1fr)}
+ [data-mode=inspect] main{padding-inline:11px}
+ .inspect{column-gap:10px}
+ .inspect .plate .head b span{display:none}
+ .studyHead h1{font-size:42px}
+ .studyHead .arrow{width:38px;height:38px}.studyHead svg{width:18px}
+ .inspect .plate .head>span{font-size:10px}
+ .inspect .actions .open:first-child svg{display:none}
+ .inspect .actions .open{font-size:11px;line-height:1.25}
+ .inspect .tabs{gap:0 8px}
+ .inspect .tabs button{font-size:11px}
+ .yearItem .yr{font-size:17px}
+}
+@media(max-width:395px){.studyHead h1{font-size:38px}.studyHead .pager{gap:4px}.studyHead .arrow{width:36px;height:36px}.inspect .plate .actions .open:first-child{font-size:11px}.variants,.variants.many{column-gap:11px}}
+@media(max-width:359px){.studyHead .pager{display:none}.studyHead{grid-template-columns:1fr}.inspect .plate .actions .open:first-child{white-space:normal}.indexTick{width:7px}.yearItem{gap:6px}[data-mode=inspect] #catalog{grid-template-columns:58px minmax(0,1fr)}}
+@media(max-height:545px){.yearTop>div{display:none}.yearTop{padding:3px 10px}.yearTop label{margin:0}.yearBase{min-height:40px}[data-mode=inspect] #years{height:max(190px,calc(100dvh - 102px))}.inspect .detail{max-height:none}}
+
+
+#yearScroll{overflow-anchor:none}
+.yearItem:hover .yr{color:var(--accent)}
+.yearItem:hover[aria-current]{background-color:#392b24}
+.variants.bicentennial{grid-template-columns:repeat(3,max-content)}
+@media(min-width:1280px){.variants.bicentennial{grid-template-columns:repeat(6,max-content);column-gap:clamp(11px,1.12vw,24px)}}
+@media(max-width:735px){
+ .variants.bicentennial{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:6px}
+ .variants.bicentennial a{justify-content:start;min-height:37px}
+ .yearBase small{display:inline}
+ .yearBase{gap:5px;line-height:1.12;text-align:center;font-size:11px}
+ .yearBase span{max-width:50px}
+ .yearBase #studioCaption{max-width:1px}
+}
+@media(max-width:379px){.variants.bicentennial a{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.pile i+i{transition:none}.yearItem:hover .pile i{transform:none}}
+
 </style></head>
 <body>
 <header><div class="brand"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><defs><g id="wheat" stroke="currentColor" stroke-width="1.1"><path d="M23 45C5 36 3 24 9 6M16 39Q6 38 2 28M11 33Q3 30 1 21M8 26Q1 22 2 14M7 19Q3 14 5 6M7 14Q13 10 13 2M8 21Q14 15 16 9M10 29Q14 24 14 19M14 35Q18 29 16 25"/></g></defs><use href="#wheat"/><use href="#wheat" transform="translate(48 0) scale(-1 1)"/><text x="24" y="31" font-family="Baskerville" font-size="20" text-anchor="middle" fill="currentColor">1¢</text></svg>The Lincoln Cent Collection</div>
-<nav aria-label="Viewing modes"><button data-mode="inspect">Loupe</button><button data-mode="album">Album</button><button data-mode="compare">1955 comparison</button></nav>
+<nav aria-label="Viewing modes"><button data-mode="inspect">Coins</button><button data-mode="album">Album</button><button data-mode="compare">1955 comparison</button></nav>
 <div class="topright"><button id="search"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg>Index</button><button id="full" aria-label="Toggle full screen" title="Full screen"></button></div></header>
-<main></main>
+<div id="catalog"><aside id="years" aria-label="Browse cents by year">
+ <div class="yearTop"><div><b>Years</b><span id="yearTip">1909 – 2014</span></div>
+ <label><svg width="15" height="15" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg><input id="yearJump" inputmode="numeric" maxlength="4" type="text" placeholder="Find a year" autocomplete="off" title="Enter a year between 1909 and 2014" aria-label="Jump to year, 1909 through 2014"></label></div>
+ <div id="yearScroll" role="group" aria-label="Select a year"></div>
+ <label class="yearBase" title="Show only individual studio photographs"><input type="checkbox" id="studioOnly" aria-label="Studio photographs only"><span>Studio<small> only</small></span><span id="studioCaption" role="status"></span></label>
+ </aside><main></main></div>
 <footer><span>1909–2014 &nbsp; · &nbsp; 315 album positions</span><button id="filmOpen">Watch the film &nbsp;▷</button><button id="notesOpen">Photo notes ↗</button></footer>
 <dialog id="finder" aria-label="Collection index"><div class="dialoghead row"><strong>Collection index</strong><button class="circle close" aria-label="Close index">✕</button></div>
 <div class="fields"><select id="set" aria-label="Image group"><option value="studio">Studio photographs · 133</option><option value="album">Album positions · 315</option><option value="extra">Numbered studies · 13</option></select><input type="search" id="query" placeholder="Search by year or mintmark" aria-label="Search photographs"><span class="small" id="found" role="status"></span></div><div id="grid"></div></dialog>
@@ -182,7 +352,7 @@ main{min-height:min(1150px,calc(100svh - clamp(74px,9vh,102px) - 61px));padding-
 <p>The nine album fronts show 315 occupied openings. The 1922 Plain opening, two unlabelled openings on page four and all six 2015–16 openings look empty. One additional 1955 is in an unlabelled opening on page four. The December 2024 photographs document that session only.</p>
 <p>Choose Album and select a coin on either page to inspect its two sides. The first eight back photos are turned over top to bottom. The ninth is turned left to right, with its individual back crops rotated upright. The four 2009-S slots show the commemorative designs on the page front.</p>
 <p>Individual crops from album pages keep their recorded dimensions. Where available, Studio shows separate higher-resolution photographs with matching labels. The 133 named file pairs and 13 numbered studies include alternate views. They do not add to the album count. File order alone cannot establish which reverse goes with a loose coin.</p>
-<p>In Loupe, move the pointer or touch either face to set its own close-up. Use the text below each close-up for preset details. Select the close-up to pan and zoom the source photograph. The 1:1 control maps one source pixel to one display pixel. Enlarging beyond that shows no new detail.</p>
+<p>In Coins, scroll through the years or enter a date. Select a mintmark or variety above the coin. Studio only limits the list to separate photographs, including provisional studies. For dates without a studio match, the full list shows individual circular crops from the album. To inspect a detail, move the pointer or touch either face to set its own close-up. Use the text below each close-up for preset details. Select the close-up to pan and zoom the source photograph. The 1:1 control maps one source pixel to one display pixel. Enlarging beyond that shows no new detail.</p>
 <p>The studio images keep the recorded pixel dimensions across the coin, with the outer white margins trimmed. The website uses compressed WebP copies. Study A of the 1955 has full-frame JPEGs under Full resolution and separate detail crops in PNG format. No generated details or retouching were added for this viewer.</p>
 <p>The 1955 comparison uses two different coins from this album archive. The divider compares photographs with different lighting and alignment. Neither is a certified reference. The year in the file named 1955-D reads 1956-D. Dates identify album positions or photo labels. Historical notes describe the issue and do not authenticate individual coins or assign grades.</p>
 </div></dialog>
@@ -200,7 +370,7 @@ function deliver(d){for(let [k,v]of Object.entries(d))slotImages[k]='data:image/
 const file=(a,v='')=>a.url||(a.file?slotImages[a.id]:v==='v'&&['241','242'].includes(a.id)?'first-'+a.id+'.webp':a.native)
 function fetchRow(r){
  const path='row-'+r.p+'-'+(1+Math.floor(r.j/6))+'.js'
- main.innerHTML='<div class="wrapper"><p role="status">Opening both sides of '+nameOf(r)+'…</p></div>'
+ main.innerHTML='<div class="loadingYears" role="status"><i>'+smallCoin(r.plates[0])+'</i>'+nameOf(r)+'</div>'
  if(pendingRows[path])return
  let script=document.createElement('script')
  script.src=path;pendingRows[path]=true
@@ -232,18 +402,156 @@ return points
 let mode='inspect',rec=studio.find(s=>s.label===keys[0]),pg=0,activeSet='studio',pick=[0,0],splitIdx=0
 const focusState=[null,null]
 const slug=l=>l.replace(/[^a-z0-9]/gi,'').toLowerCase()
-function setMode(next,top=true){
+const spritePath=''
+ 
+ // The date scale is independent of the page viewer. Use a named studio pair when possible.
+const yearOf=r=>Number(r.label.slice(0,4))
+const yearList=[...new Set(rows.map(yearOf))].sort((a,b)=>a-b)
+const dated=(arr,y)=>arr.filter(r=>yearOf(r)===y)
+const preferred=r=>r.p?paired(r,list.studio)||list.extra.find(s=>s.label===r.label)||r:r
+const idFor=r=>r.p?r.id:'studio-'+r.plates[0].id
+const reel=el('yearScroll'),jump=el('yearJump'),studioFilter=el('studioOnly')
+const arranged=new Map(yearList.map(y=>{
+ let records=dated(rows,y).map(preferred)
+ // Keep studio images whose dates have no unambiguous matching album variety separate.
+ for(let s of dated(studio,y))if(!records.includes(s)&&!s.extra)records.push(s)
+ if(y===1955)records.unshift(...records.splice(records.findIndex(r=>r.label===keys[0]),1))
+ return [y,records]
+}))
+const issueName=r=>nameOf(r).replace(/^1979-S$/,'1979-S A')
+const studioEntries=y=>dated(studio,y).sort((a,b)=>Number(!!a.extra)-Number(!!b.extra))
+const issues=y=>studioFilter.checked?studioEntries(y):arranged.get(y)||[]
+const shownYears=()=>yearList.filter(y=>issues(y).length)
+const firstOf=y=>issues(y).find(r=>!r.p&&!r.msg)||issues(y)[0]
+const readable=r=>issueName(r)+(r.extra?' · Study':'')
+const isSelected=(q,r)=>q===r||preferred(r)===q
+function renderYears(){
+ const a=shownYears()
+ reel.innerHTML=a.map(y=>{
+ const items=issues(y),img=items.filter(r=>!r.extra).concat(items.filter(r=>r.extra)).slice(0,3)
+ const pile=img.map(s=>'<i>'+smallCoin(s.plates[0])+'</i>').join('')
+ return `<a href="#${idFor(firstOf(y))}" data-year="${y}" class="yearItem${y%5===0?' fifth':''}" aria-label="${y}" tabindex="-1"><span class="indexTick" aria-hidden="true"></span><span class="yr">${y}</span><span class="pile" aria-hidden="true">${pile}</span></a>`
+ }).join('')
+ el('yearTip').textContent=a[0]+' – '+a.at(-1)
+ el('studioCaption').textContent=studioFilter.checked?'Studio photographs':'All dates'
+}
+function sizeReel(){
+ const aside=el('years'),head=document.querySelector('header')
+ const view=Math.max(200,innerHeight-head.offsetHeight)
+ if(aside.style.height!==view+'px')aside.style.height=view+'px'
+ const height=reel.clientHeight
+ const row=matchMedia('(max-width:735px)').matches?49:Math.max(47,Math.min(72,innerHeight*.0645))
+ const count=Math.max(1,2*Math.floor(height/row/2)+1)
+ if(height)reel.style.setProperty('--rowHeight',height/count+'px')
+}
+function highlightYear(force=false){
+ sizeReel()
+ if(rec.p&&studioFilter.checked){studioFilter.checked=false;renderYears()}
+ const old=reel.querySelector('[aria-current]'),selected=reel.querySelector('[data-year="'+yearOf(rec)+'"]')
+ if(!selected)return
+ if(old!==selected&&old){old.removeAttribute('aria-current');old.tabIndex=-1}
+ selected.setAttribute('aria-current','true');selected.tabIndex=0
+ const mid=selected.offsetTop+selected.offsetHeight/2
+ if(force||!old||mid<reel.scrollTop+selected.offsetHeight/2||mid>reel.scrollTop+reel.clientHeight-selected.offsetHeight/2)
+  reel.scrollTop=mid-reel.clientHeight/2
+}
+function visitYear(y,focus=false){
+ const item=firstOf(y)
+ if(!item)return
+ choose(item)
+ if(focus)reel.querySelector('[aria-current]')?.focus({preventScroll:true})
+}
+function changeYear(amount,focus){
+ const ys=shownYears(),i=ys.indexOf(yearOf(rec)),next=ys[Math.max(0,Math.min(i+amount,ys.length-1))]
+ if(next!==yearOf(rec))visitYear(next,focus)
+}
+reel.addEventListener('click',e=>{
+ const link=e.target.closest('[data-year]')
+ if(!link||e.altKey||e.metaKey||e.ctrlKey||e.shiftKey||e.button)return
+ e.preventDefault()
+ visitYear(Number(link.dataset.year))
+})
+reel.addEventListener('keydown',e=>{
+ if(e.ctrlKey||e.metaKey||e.altKey)return
+ let j={Home:-200,End:200,PageUp:-10,PageDown:10,ArrowUp:-1,ArrowDown:1}[e.key]
+ if(j){e.stopPropagation();e.preventDefault();changeYear(j,true)}
+ if(e.key===' '){e.preventDefault();visitYear(Number(e.target.dataset.year),true)}
+})
+function jumpYear(){
+ const y=Number(jump.value)
+ if(!yearList.includes(y))return
+ if(!issues(y).length){studioFilter.checked=false;renderYears()}
+ visitYear(y);highlightYear(true);jump.value='';jump.blur()
+}
+jump.oninput=()=>{jump.value=jump.value.replace(/\D/g,'').slice(0,4);jump.removeAttribute('aria-invalid')
+ if(jump.value.length===4){if(yearList.includes(Number(jump.value)))jumpYear();else jump.setAttribute('aria-invalid','true')}}
+jump.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();jumpYear()}if(e.key==='Escape'){jump.value='';jump.removeAttribute('aria-invalid');jump.blur()}}
+jump.onfocus=()=>jump.select()
+let beforeStudio,filterTarget
+studioFilter.onchange=()=>{
+ renderYears()
+ if(studioFilter.checked){
+  beforeStudio=rec
+  const closest=shownYears().reduce((a,b)=>Math.abs(b-yearOf(rec))<Math.abs(a-yearOf(rec))?b:a)
+  filterTarget=rec.p?firstOf(closest):rec;choose(filterTarget)
+ }else {
+  const back=beforeStudio&&beforeStudio.p&&rec===filterTarget
+  choose(back?beforeStudio:rec)
+ }
+ highlightYear(true)
+}
+function visibleIssues(){
+ const a=issues(yearOf(rec)).slice()
+ if(!a.includes(rec)){
+  const k=a.findIndex(q=>isSelected(q,rec)||q.label===rec.label)
+  if(k===-1)a.push(rec);else a[k]=rec
+ }
+ return a
+}
+function issueStrip(){
+ const here=visibleIssues()
+ return `<div class="variants${here.length===12?' many bicentennial':here.length>5?' many':''}" role="group" aria-label="Coins dated ${yearOf(rec)}">${here.map((r,i)=>`<a data-issue="${i}" href="#${idFor(r)}" aria-label="${readable(r)}" ${r===rec?'aria-current="true"':''}><i aria-hidden="true">${smallCoin(r.plates[0])}</i><span>${readable(r)}</span></a>`).join('')}</div>`
+}
+function bindIssues(){
+ $$('.variants [data-issue]').forEach(a=>a.onclick=e=>{
+  if(e.metaKey||e.altKey||e.ctrlKey||e.shiftKey)return
+  e.preventDefault();const i=Number(a.dataset.issue)
+  if(!a.hasAttribute('aria-current')){
+   const keyboard=e.detail===0
+   choose(visibleIssues()[i])
+   if(keyboard)document.querySelector('.variants [aria-current]')?.focus({preventScroll:true})
+  }
+ })
+}
+function seriesLabel(label){
+ let y=parseInt(label)
+ return y<1959?'Wheat cent':y<2009?'Memorial cent':y===2009?'Lincoln Bicentennial':'Shield cent'
+}
+function selectNeighbor(n){
+ const a=visibleIssues(),i=a.indexOf(rec)+n
+ if(a[i])return choose(a[i])
+ const ys=shownYears(),at=ys.indexOf(yearOf(rec)),yr=ys[(at+n+ys.length)%ys.length]
+ choose(n===1?issues(yr)[0]:issues(yr).at(-1))
+}
+function smallCoin(a){
+ const height=a.file?27:13,j=a.thumb,sz=a.file?43:46
+ return '<span style="clip-path:circle('+sz+'%);background-image:url('+spritePath+(a.file?'album':'studio')+'-index.webp);background-position:'+100*(j%24)/23+'% '+100*Math.floor(j/24)/(height-1)+'%;background-size:2400% '+height*100+'%"></span>'
+}
+const jumpLabel=matchMedia('(max-width:735px)')
+ function setJumpLabel(){jump.placeholder=jumpLabel.matches?'Year':'Find a year'}
+ jumpLabel.addEventListener('change',setJumpLabel);setJumpLabel()
+ renderYears()
+ function setMode(next,top=true){
  mode=next;root.dataset.mode=mode;address()
  $$('nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===mode))
- if(mode==='album')album();else if(mode==='compare')compare();else inspect()
+ if(mode==='album')album();else if(mode==='compare')compare();else {highlightYear();inspect()}
  if(top)scrollTo({top:0,behavior:'instant'})
 }
 function choose(r){rec=r;pick=[0,0];activeSet=r.p?'album':r.extra?'extra':'studio';if(r.p)pg=r.p-1;setMode('inspect')}
 function step(n){
  if(mode==='album'){pg=(pg+9+n)%9;album();return}
  if(mode==='compare'){splitIdx=(splitIdx+3+n)%3;compare();return}
- const a=list[activeSet],i=a.indexOf(rec)
- choose(a[(i+n+a.length)%a.length])
+ selectNeighbor(n)
 }
 function bindArrows(){el('prev').onclick=()=>step(-1);el('next').onclick=()=>step(1)}
 const originalsFor=a=>arts[a.id]||a
@@ -251,6 +559,7 @@ function macro(im,a,p){
  const [label,x,y,span]=p,box=im.parentElement.closest('.detail,.split'),w=box.clientWidth,h=box.clientHeight
  const ratio=Math.max(w/(span*a.d),w/a.W,h/a.H)
  const xx=Math.min(0,Math.max(w-a.W*ratio,w/2-(a.cx+(x-.5)*a.d)*ratio)),yy=Math.min(0,Math.max(h-a.H*ratio,h/2-(a.cy+(y-.5)*a.d)*ratio))
+ if(a.file)im.style.clipPath='circle('+(a.d/a.W*50)+'%)'
  im.style.width=a.W*ratio+'px';im.style.left=xx+'px';im.style.top=yy+'px'
 }
 function showDetail(side,custom){
@@ -268,14 +577,13 @@ function showDetail(side,custom){
 const stories={"1909":["Lincoln’s hundredth birthday brought a new face to the cent. The Mint issued both Indian Head and Lincoln cents dated 1909.","U.S. Mint","https://www.usmint.gov/learn/coins-and-medals/circulating-coins/penny"],"1910":["Look closely at both sides. This was the first full year in which Lincoln cents carried no VDB.","PCGS","https://www.pcgs.com/news/wheres-the-vdb-on-lincoln-cents-of-the-1910s"],"1911":["Denver began making cents on May 20, 1911. Collectors could now look for three different mints in a single year.","PCGS CoinFacts","https://www.pcgs.com/coinfacts/coin/1911-d-1c/2446"],"1912":["Even the wrapping mattered. Sulfur in the Mint’s yellow tissue paper could change the color of the special matte proof cents it protected.","PCGS CoinFacts","https://www.pcgs.com/coinfacts/coin/details/3313"],"1913":["Imagine a handful of change in 1913. Alongside Lincoln cents, Americans could find the very first Buffalo nickels, designed by James Earle Fraser.","U.S. Mint","https://www.usmint.gov/learn/coins-and-medals/circulating-coins/nickel"],"1914":["A tiny scratch at the M in UNUM links five years of matte proof cents. The Mint retired that reverse die in 1914.","PCGS CoinFacts","https://www.pcgs.com/coinfacts/coin/1914-1c-rd/3320/66"],"1915":["Philadelphia made about 29 million cents in 1915. One year later, the same mint would turn out more than four times as many.","NGC","https://www.ngccoin.com/news/article/4118/USA-Coin-Album-The-Coins-of-1916-Part-One/"],"1916":["Compare Lincoln’s hair with an earlier portrait. A new master design gave the Mint unusually sharp detail to work with in 1916.","NGC","https://www.ngccoin.com/news/article/4118/USA-Coin-Album-The-Coins-of-1916-Part-One/"],"1917":["On the famous 1917 Philadelphia doubled die variety, collectors look for a second outline on the date and the motto above Lincoln.","PCGS CoinFacts","https://www.pcgs.com/coinfacts/coin/92497"],"1918":["Brenner’s initials returned after eight full years away. They moved from between the wheat stems to the base of Lincoln’s shoulder.","PCGS","https://www.pcgs.com/news/wheres-the-vdb-on-lincoln-cents-of-the-1910s"],"1919":["The three mints produced nearly 589 million cents in 1919. Three years later they struck just over seven million.","NGC","https://www.ngccoin.com/news/article/12377/"],"1920":["Years of heavy wartime production wore down the master tools. By the end of 1920, even Lincoln’s portrait was losing fine detail.","NGC","https://www.ngccoin.com/news/article/660/"],"1921":["An engraver sharpened the little VDB under Lincoln’s shoulder by hand on the master hub used to make the 1921 dies.","NGC","https://www.ngccoin.com/news/article/660/"],"1922":["Every Lincoln cent dated 1922 came from Denver, including the famous variety with no visible mintmark.","NGC","https://www.ngccoin.com/news/article/12377/"],"1923":["The mints traded places. Philadelphia and San Francisco both returned to cent production in 1923, while Denver sat the year out.","Lincoln Cents","https://lincolncents.net/lincoln-cent-mintages/"],"1924":["Victor David Brenner died in 1924 at age 52. He lived to see his initials return to Lincoln’s shoulder.","PCGS","https://www.pcgs.com/news/wheres-the-vdb-on-lincoln-cents-of-the-1910s"],"1925":["Denver went from 2.52 million cents in 1924 to 22.58 million in 1925. That’s almost nine times as many in a year.","Lincoln Cent Resource","https://www.lincolncentresource.com/Checklists/MintageFigures.html"],"1926":["The national total barely changed from 1925, yet San Francisco’s share plunged from more than 26 million cents to just 4.55 million.","Lincoln Cent Resource","https://www.lincolncentresource.com/Checklists/MintageFigures.html"],"1927":["San Francisco bounced back in 1927, turning out over 14 million cents. That was more than triple its production the year before.","Lincoln Cent Resource","https://www.lincolncentresource.com/Checklists/MintageFigures.html"],"1928":["The S came in two sizes in 1928. Collectors compare the mintmarks below the date on San Francisco cents to spot the difference.","Lincoln Cents","https://lincolncents.net/lincoln-cent-mintages/"],"1929":["San Francisco edged Denver by more than eight million cents in 1929. The year before, Denver had been well ahead.","Lincoln Cents","https://lincolncents.net/lincoln-cent-mintages/"],"1930":["The cent had Denver’s coin presses all to itself in 1930. No other denomination came off its presses that year.","NGC","https://www.ngccoin.com/news/article/5096/USA-Coin-Album/"],"1931":["Only two denominations came from all three mints in 1931. A collector could build a three-city set of cents or dimes.","NGC","https://www.ngccoin.com/news/article/5096/USA-Coin-Album/"],"1932":["Even the small runs of 1932 cents lingered in storage. Collectors looking for the new date sometimes had to wait years.","NGC","https://www.ngccoin.com/news/article/5096/USA-Coin-Album/"],"1933":["Collectors could still order 1933 Denver cents by mail the following June. The Mint asked for face value plus first-class postage.","PCGS CoinFacts","https://www.pcgs.com/coinfacts/coin/2631"],"1934":["In Neenah, Wisconsin, J. K. Post introduced penny boards in 1934. Every empty hole gave collectors a reason to search their change.","American Numismatic Association","https://www.money.org/125yearsofcollecting/"],"1935":["Look for the S again. San Francisco returned to making cents in 1935 after skipping three consecutive years.","Lincoln Cents","https://lincolncents.net/lincoln-cent-mintages/"],"1936":["Proof cents returned after a twenty-year break. The first had a satin finish, but by year’s end a brilliant version had joined them.","PCGS","https://www.pcgs.com/news/collecting-united-states-proof-coinage-1936-1942"],"1937":["By 1937, collectors ordering proof cents could expect mirrorlike fields. The Mint’s short experiment with satin finishes had ended the previous year.","PCGS","https://www.pcgs.com/news/collecting-united-states-proof-coinage-1936-1942"],"1938":["Lincoln shared pocket change with two generations of nickels in 1938, the last Buffalo nickels and the first Jefferson nickels.","U.S. Mint","https://www.usmint.gov/learn/coins-and-medals/circulating-coins/nickel"],"1939":["Philadelphia more than doubled its cent output in 1939, while Denver made fewer cents than the year before.","Lincoln Cent Resource","https://www.lincolncentresource.com/Checklists/MintageFigures.html"],"1940":["In 1940, Whitman’s R. S. Yeoman added folding panels to coin boards, making a collector’s growing set much easier to handle.","American Numismatic Association","https://www.money.org/whitman-publishing-receives-exemplary-service-award/"],"1941":["For the first time, the three mints together produced more than a billion Lincoln cents in a single year.","Lincoln Cents","https://lincolncents.net/lincoln-cent-mintages/"],"1942":["Collectors could order proof cents in 1942. Wartime demands then put the regular proof program on hold for the rest of the war.","PCGS","https://www.pcgs.com/news/collecting-united-states-proof-coinage-1936-1942"],"1943":["With copper needed for World War II, the Mint switched to zinc-coated steel. The familiar wheat design stayed exactly where it was.","U.S. Mint","https://www.usmint.gov/learn/coins-and-medals/circulating-coins/penny"],"1944":["Copper returned to the cent in 1944. Recycled brass shell casings supplied some of the metal that went into the presses.","PCGS CoinFacts","https://www.pcgs.com/coinfacts/coin/1944-1c-bn/2720/66"],"1945":["Philadelphia alone struck 1,040,515,000 cents in 1945. Packed fifty to a roll, that would fill more than twenty million rolls.","NGC","https://www.ngccoin.com/price-guide/world/united-states-cent-km-a132-1944-1958-cuid-1071299-duid-1632713"],"1946":["On one San Francisco variety from 1946, a little D peeks out from under the S. Collectors call this an overmintmark.","PCGS CoinFacts","https://www.pcgs.com/coinfacts/coin/c/37843"],"1947":["The first official Mint sets arrived in cardboard envelopes. They included two examples of each regular circulating issue.","PCGS","https://www.pcgs.com/setregistry/u-s-coins/mint-sets/1947-mint-set/343"],"1948":["Why did Mint sets include two of each cent in 1948? Collectors could see both sides without lifting a coin out of its holder.","Mint Set Guide","https://mintsetguide.com/1947-1958-mint-sets/"],"1949":["Six of the 28 coins in a 1949 Mint set were Lincoln cents, a pair each from Philadelphia, Denver and San Francisco.","Mint Set Guide","https://mintsetguide.com/1949-mint-set/"],"1950":["The first proof sets since 1942 came in little boxes. The Mint tucked each coin into a separate cellophane pouch.","Proof Set Guide","https://proofsetguide.com/1950-1959-proof-sets/"],"1951":["Denver made 625,355,000 cents in 1951. That works out to more than a million and a half for every day of the year.","PCGS CoinFacts","https://www.pcgs.com/coinfacts/coin/2791"],"1952":["San Francisco’s official tally ends with a curious four. Its 137,800,004 cents would fill 2,756,000 rolls of fifty with four left over.","PCGS CoinFacts","https://www.pcgs.com/coinfacts/coin/2801"],"1953":["For the first time, more than 100,000 proof sets sold in a year. Each included a Lincoln cent from Philadelphia.","Proof Set Guide","https://proofsetguide.com/1953-proof-set/"],"1954":["Philadelphia finished behind both western mints in 1954. Even San Francisco made over 24 million more cents that year.","Lincoln Cent Resource","https://www.lincolncentresource.com/Checklists/MintageFigures.html"],"1955":["San Francisco stopped coining money in 1955. This was the last year collectors could find an S on a Wheat cent.","U.S. Mint","https://www.usmint.gov/learn/history/timeline"],"1956":["Read the words above Lincoln. On July 30, 1956, IN GOD WE TRUST officially became the national motto.","U.S. Mint","https://www.usmint.gov/learn/history/timeline"],"1957":["Proof set production passed a million for the first time in 1957. The total reached 1,247,952 sets.","Proof Set Guide","https://proofsetguide.com/proof-set-mintage/"],"1958":["The fiftieth date in the Wheat cent series closed the design’s run. In 1959 the Lincoln Memorial took the wheat stalks’ place.","U.S. Mint","https://www.usmint.gov/learn/coins-and-medals/circulating-coins/penny"],"1959":["Frank Gasparro’s Lincoln Memorial replaced the wheat ears for Lincoln’s 150th birthday. The portrait on the front dates back to 1909.","U.S. Mint","https://www.usmint.gov/learn/coins-and-medals/circulating-coins/penny"],"1960":["Both Philadelphia and Denver used two sizes of date in 1960. The last digit gives you a handy starting point.","PCGS","https://www.pcgs.com/news/looking-for-the-1960-large-small"],"1961":["Denver alone made more than 1.75 billion cents in 1961. Collectors also look for a D punched over a sideways D.","PCGS CoinFacts","https://www.pcgs.com/coinfacts/coin/2875"],"1962":["The Mint dropped tin from the cent’s recipe in 1962. The next big change in the metal came twenty years later.","U.S. Mint","https://www.usmint.gov/learn/history/historic-coin-production"],"1963":["Denver struck more than twice as many cents as Philadelphia in 1963. The small D belonged to the bigger production run.","Lincoln Cents","https://lincolncents.net/lincoln-cent-mintages/"],"1964":["Look under the date for a D. This was the last year before mintmarks disappeared from circulating coins for three years.","U.S. Mint","https://www.usmint.gov/learn/collecting-basics/mint-marks"],"1965":["A coin shortage erased a tiny clue. The Mint left mintmarks off circulating coins in 1965 to discourage people from setting them aside.","U.S. Mint","https://www.usmint.gov/learn/collecting-basics/mint-marks"],"1966":["The five coins in the 1966 Special Mint Set, including the Lincoln cent, came in a rigid plastic holder inside a navy box.","PCGS","https://www.pcgs.com/news/collecting-the-sms-coins-of-1965-1967"],"1967":["San Francisco used polished dies for the last of the three Special Mint Sets. Some 1967 pieces have remarkably reflective fields.","PCGS","https://www.pcgs.com/news/collecting-the-sms-coins-of-1965-1967"],"1968":["Mintmarks returned to circulating coins in 1968. That same year, San Francisco took over proof production from Philadelphia.","U.S. Mint","https://www.usmint.gov/learn/collecting-basics/mint-marks"],"1969":["On the famous 1969-S doubled die, the lettering and date double while the S stays single. The mintmark went on the die later.","PCGS","https://www.pcgs.com/news/3-notso-common-cents-for-use"],"1970":["San Francisco gave collectors two date sizes to compare in 1970. The height of the 7 tells much of the story.","PCGS","https://www.pcgs.com/news/looking-for-those-lincoln-memorial-cent-small-dates"],"1971":["Denver made about 2.9 billion cents in 1971, more than five times the number carrying San Francisco’s S for circulation.","Lincoln Cents","https://lincolncents.net/lincoln-cent-mintages/"],"1972":["Several different doubled dies turned up among 1972 cents. Collectors distinguish them by the way the design repeats on the obverse.","PCGS CoinFacts","https://www.pcgs.com/coinfacts/coin/2953"],"1973":["In October 1973, Philadelphia began an experiment with aluminum cents. The year on those test pieces was already 1974.","PCGS","https://www.pcgs.com/News/pcgs-certifies-first-confirmed-1974d-aluminum-cent"],"1974":["Philadelphia struck more than 1.4 million experimental aluminum cents dated 1974. Denver tried the lightweight metal too.","PCGS","https://www.pcgs.com/News/pcgs-certifies-first-confirmed-1974d-aluminum-cent"],"1975":["In 1975, San Francisco’s run of S-marked circulation cents was over. Its S lived on in proof sets.","U.S. Mint","https://www.usmint.gov/learn/collecting-basics/mint-marks"],"1976":["The Bicentennial quarter, half dollar and dollar carried two dates. Lincoln’s cent kept a single year beneath his gaze.","U.S. Mint","https://www.usmint.gov/learn/history/historical-documents/bicentennial-circulating-coins-arrive"],"1977":["West Point quietly made cents and quarters in 1977. Both left the presses without a W, just like the coins from Philadelphia.","PCGS","https://www.pcgs.com/news/the-west-point-mint-before-the-w-mintmark"],"1978":["Denver’s 1978 cent mintage topped 4.28 billion. That’s enough to fill more than 85 million rolls of 50.","Lincoln Cents","https://lincolncents.net/lincoln-cent-mintages/"],"1979":["San Francisco replaced a worn S punch during 1979. One tiny letter gave proof collectors two different mintmarks to hunt.","PCGS","https://www.pcgs.com/news/differences-between-1981-type-1-and-2-lincoln-cents/"],"1980":["Philadelphia added a P to the rest of its denominations by 1980. The humble cent remained the exception.","U.S. Mint","https://www.usmint.gov/learn/collecting-basics/mint-marks"],"1981":["Both 1981 proof mintmarks count as clear. The giveaway on the later Type II is the pair of rounded ends on the S.","PCGS","https://www.pcgs.com/news/differences-between-1981-type-1-and-2-lincoln-cents/"],"1982":["The Mint switched to a zinc core in 1982. Copper makes up just 2.5 percent of the newer cent by weight.","U.S. Mint","https://www.usmint.gov/learn/history/historic-coin-production"],"1983":["Turn the coin over for the best-known 1983 doubling. On that variety, the extra outlines show clearly in UNITED and ONE CENT.","PCGS","https://www.pcgs.com/news/doubled-vision"],"1984":["Lincoln’s ear is the place to look for a famous 1984 variety. A second lobe appears just below the first.","PCGS","https://www.pcgs.com/news/3-notso-common-cents-for-use"],"1985":["Both 1985 circulation runs topped five billion. Denver’s share alone would fill more than 105 million rolls of 50 cents.","Lincoln Cents","https://lincolncents.net/lincoln-cent-mintages/"],"1986":["West Point’s quiet run of unmarked Lincoln cents ended in 1986, a dozen years after its first cents rolled off the presses.","PCGS","https://www.pcgs.com/news/the-west-point-mint-before-the-w-mintmark"],"1987":["Denver pulled ahead in 1987. Its presses turned out nearly 197 million more cents than the Philadelphia run.","Lincoln Cents","https://lincolncents.net/lincoln-cent-mintages/"],"1988":["The initials FG are worth a closer look. Collectors call one 1988 reverse variety the Flared G, cataloged as FS-901.","PCGS CoinFacts","https://www.pcgs.com/coinfacts/coin/c/569368"],"1989":["Compare the G in FG with an ordinary 1988 reverse. The 1989 design adds a tiny serif at the top of the upright stroke.","PCGS","https://www.pcgs.com/setregistry/mycoinfacts/1988-1c-flared-g-fs-901/4787685"],"1990":["A missing S matters on the 1990 San Francisco proof. The famous No S variety belongs to the proof series.","PCGS CoinFacts","https://www.pcgs.com/coinfacts/coin/1990-1c-no-s/986221"],"1991":["Philadelphia’s 1991 cent output exceeded Denver’s by just over a billion pieces. The difference alone would fill 20 million rolls.","Lincoln Cents","https://lincolncents.net/lincoln-cent-mintages/"],"1992":["Look at the first two letters of AMERICA. Collectors have found the unusual Close AM spacing on both Philadelphia and Denver cents dated 1992.","PCGS","https://www.pcgs.com/news/3-notso-common-cents-for-use"],"1993":["A tiny gap changed the look of pocket change in 1993. The A and M in AMERICA now nearly touched on regular strikes.","PCGS CoinFacts","https://www.pcgs.com/coinfacts/coin/1999-1c-wide-am-rd/83154"],"1994":["In 1994 the Mint widened the gap between the A and M in AMERICA on proofs. Circulation cents kept the tighter spacing.","PCGS","https://www.pcgs.com/news/1998-s-and-1999-s-close-am-proof-cents"],"1995":["A doubled die made headlines in spring 1995. Collectors checked Philadelphia cents for a second outline on LIBERTY and the motto.","PCGS","https://www.pcgs.com/news/the-1995-doubled-die-lincoln-cents"],"1996":["Philadelphia and Denver each made more than 6.5 billion cents in 1996. Their output differed by less than two percent.","Lincoln Cents","https://lincolncents.net/lincoln-cent-mintages/"],"1997":["The ear gets another turn under the loupe. Collectors catalog a 1997 doubled earlobe variety under the number FS-101.","PCGS CoinFacts","https://www.pcgs.com/coinfacts/coin/38119"],"1998":["This opens a three-year run of Wide AM discoveries on circulation cents. Compare the feet of the first two letters in AMERICA.","PCGS CoinFacts","https://www.pcgs.com/coinfacts/coin/1999-1c-wide-am-rd/83154"],"1999":["The 1999 Wide AM hunt starts with a sliver of space. On most circulation cents, the A and M almost touch.","PCGS CoinFacts","https://www.pcgs.com/coinfacts/coin/1999-1c-wide-am-rd/83154"],"2000":["The year 2000 closes the trio of dates known for Wide AM circulation cents. The other two are 1998 and 1999.","PCGS CoinFacts","https://www.pcgs.com/coinfacts/coin/1999-1c-wide-am-rd/83154"],"2001":["Frank Gasparro died in 2001. His Memorial design gave Lincoln a second portrait, a tiny seated figure between the columns.","PCGS","https://www.pcgs.com/news/2008-lincoln-memorial-cent-marked-the-end-of-an-era"],"2002":["Even the 2002 Silver Proof Set carried a cent with no silver. The silver went into the dime, quarters and half dollar.","U.S. Mint","https://www.usmint.gov/news/press-releases/20020710-2002-silver-proof-set-available-july-24th"],"2003":["The 2003 uncirculated set held 20 coins. Two Lincoln cents shared the packaging with ten quarters and two Sacagawea dollars.","U.S. Mint","https://www.usmint.gov/news/press-releases/20030602-2003-united-states-mint-uncirculated-coin-set-available-june-16"],"2004":["Two Lincoln cents shared the 2004 uncirculated set with four nickels. Each mint contributed both a Peace Medal and a Keelboat nickel.","U.S. Mint","https://www.usmint.gov/news/press-releases/20040608-2004-united-states-mint-uncirculated-coin-set-available-june-22"],"2005":["The Mint introduced a satin finish for its 2005 uncirculated sets. That gives collectors another surface to compare with pocket change.","U.S. Mint","https://www.usmint.gov/news/press-releases/20101213-uncirculated-coins-get-new-look-in-2011"],"2006":["In the 2006 uncirculated set, the Lincoln Memorial appeared alongside another landmark returning to the nickel, Jefferson’s Monticello.","U.S. Mint","https://www.usmint.gov/news/press-releases/20060707-mint-uncirculated-coin-set-available-july-18"],"2007":["The Mint used extra striking pressure on its 2007 uncirculated set coins. It helped bring out fine details against a satin finish.","U.S. Mint","https://www.usmint.gov/news/press-releases/20070926-mint-uncirculated-coin-set-available-october-9"],"2008":["Take one last look between the columns. The tiny seated Lincoln retired with the Memorial reverse after fifty years on the cent.","PCGS","https://www.pcgs.com/news/2008-lincoln-memorial-cent-marked-the-end-of-an-era"],"2009":["The Mint marked two anniversaries in 2009, the bicentennial of Lincoln’s birth and the centennial of his portrait on the penny.","U.S. Mint","https://www.usmint.gov/learn/coins-and-medals/circulating-coins/penny/lincoln-bicentennial-one-cent-coins"],"2010":["Count the shield’s thirteen stripes. They represent the states joined together, with the horizontal bar above them standing for the federal government.","U.S. Mint","https://www.usmint.gov/news/press-releases/20100211-united-states-mint-launches-2010-lincoln-onecent-coin"],"2011":["The Mint brought back a brilliant finish for its 2011 uncirculated sets, ending a six-year run of satin surfaces.","U.S. Mint","https://www.usmint.gov/news/press-releases/20101213-uncirculated-coins-get-new-look-in-2011"],"2012":["The 2012 proof set featured Lincoln once and Grover Cleveland twice. Cleveland got separate dollars for his two nonconsecutive terms.","U.S. Mint","https://www.usmint.gov/news/press-releases/20120430-2012-united-states-mint-proof-set-available-may-7"],"2013":["Philadelphia and Denver together struck just over seven billion 2013 cents. Philadelphia supplied the larger share that year.","Lincoln Cents","https://lincolncents.net/lincoln-cent-mintages/"],"2014":["Denver passed Philadelphia in 2014. Together the two mints struck more than eight billion cents bearing the Union shield.","Lincoln Cents","https://lincolncents.net/lincoln-cent-mintages/"],"1909-VDB":["Look between the wheat stems at six o’clock. Victor David Brenner signed his original design there with three tiny initials.","PCGS","https://www.pcgs.com/news/wheres-the-vdb-on-lincoln-cents-of-the-1910s"],"1909-S VDB":["Four different dies struck the fronts of genuine 1909-S VDB cents. Each left its S in a slightly different position beneath the date.","PCGS","https://www.pcgs.com/News/Counterfeit-Vs-Authentic-1909-s-Vdb-Lincoln-Cents"],"1909-S":["San Francisco struck 1,825,000 Lincoln cents without the initials in 1909, nearly four times its run with VDB.","Lincoln Cents","https://lincolncents.net/lincoln-cent-mintages/"],"1911-D":["These were Denver’s first pennies. Demand across the Rocky Mountain West put most of the 12,672,000 straight to work in circulation.","PCGS CoinFacts","https://www.pcgs.com/coinfacts/coin/1911-d-1c/2446"],"1914-D":["Denver struck more than twice as many 1914 cents as San Francisco made 1909-S VDBs. Far fewer escaped circulation with their original red color.","PCGS CoinFacts","https://www.pcgs.com/coinfacts/coin/1914-d-1c-rd/2471"],"1922-D":["A Denver die lost its D during polishing. The cents it struck pair a missing mintmark with a surprisingly sharp reverse.","PCGS","https://www.pcgs.com/news/do-you-really-have-1922-weak-d-cent"],"1924-D":["Denver made 2,520,000 cents that year. Only four regular Wheat cent issues had smaller production runs.","PCGS","https://www.pcgs.com/news/the-1924d-lincoln-cent-a-semikey"],"1926-S":["Collectors can find a worn 1926-S far more easily than one that still shows its original copper red.","PCGS","https://www.pcgs.com/news/1926s-lincoln-cent-a-conditional-key"],"1931-S":["San Francisco made just 866,000 cents in 1931. Collectors waited until early 1935 to see them emerge in quantity from storage.","NGC","https://www.ngccoin.com/news/article/8296/history-through-coins-great-depression/"],"1943-D":["A magnet picks up a regular steel cent from 1943, even if someone later covered the steel with copper.","U.S. Mint","https://www.usmint.gov/news/press-releases/19990308-special-1943-copper-penny"],"1943-S":["San Francisco struck 191,550,000 steel cents in 1943. Each had a standard weight of 2.70 grams and a thin coating of zinc.","PCGS CoinFacts","https://www.pcgs.com/coinfacts/coin/1943-s-1c-zinc-coated-steel/2717"],"1955 (DD)":["Some 1955 doubled dies turned up in cigarette packs. Vending machines took quarters, so vendors tucked two cents in change inside the cellophane of a 23-cent pack.","PCGS","https://www.pcgs.com/news/smoking-pays-off-for-collectors"],"1960 small":["Look inside the zero. On the 1960 Small Date, the opening looks oval and the 9 sits nearly level with the 1.","PCGS","https://www.pcgs.com/news/looking-for-the-1960-large-small"],"1960 large":["Compare the zero on the two Philadelphia dates. The larger opening changes the look of the whole date.","PCGS","https://www.pcgs.com/news/looking-for-the-1960-large-small"],"1960-D small":["Denver struck a Small Date too. Compare the tops of the 1 and 9, then look at the oval inside the zero.","PCGS","https://www.pcgs.com/news/looking-for-the-1960-large-small"],"1960-D large":["Cover the mintmark and compare the two Denver dates. The larger zero gives away the Large Date even without the D.","PCGS","https://www.pcgs.com/news/looking-for-the-1960-large-small"],"1968-S":["An S could turn up in ordinary change in 1968. San Francisco made both circulation cents and proofs that year.","U.S. Mint","https://www.usmint.gov/learn/collecting-basics/mint-marks"],"1970-S small":["Imagine a line across the tops of the 1, 9 and 0. The Small Date’s 7 reaches that line.","PCGS","https://www.pcgs.com/news/looking-for-those-lincoln-memorial-cent-small-dates"],"1970-S large":["A low 7 means a Large Date. Check the top of the 7 against the 9 and 0 on either side.","PCGS","https://www.pcgs.com/news/looking-for-those-lincoln-memorial-cent-small-dates"],"1974-S":["This date closes San Francisco’s seven-year run of S-mint cents for circulation, which began in 1968.","U.S. Mint","https://www.usmint.gov/learn/collecting-basics/mint-marks"],"1979-S I":["Collectors call the earlier 1979 proof mintmark the Filled S. Look into the two loops and compare them with the later punch.","PCGS","https://www.pcgs.com/news/differences-between-1981-type-1-and-2-lincoln-cents/"],"1979-S II":["The later Clear S continued through 1980. In a twist for collectors, that same mintmark became Type I in 1981.","PCGS","https://www.pcgs.com/news/differences-between-1981-type-1-and-2-lincoln-cents/"],"1982 Lg Cu":["Philadelphia’s 1982 cents come in four major combinations. The heavier Large Date uses the older alloy of 95 percent copper.","PCGS CoinFacts","https://www.pcgs.com/coinfacts/coin/3045"],"1982 Sm Cu":["The Small Date’s 2 bends gently as it descends. A copper example weighs about 3.11 grams, so a scale helps with identification.","PCGS","https://www.pcgs.com/news/looking-for-those-lincoln-memorial-cent-small-dates"],"1982 Lg Zn":["The Large Date has a straight diagonal on the 2. The lighter zinc version tips the scale at about 2.50 grams.","PCGS","https://www.pcgs.com/news/looking-for-those-lincoln-memorial-cent-small-dates"],"1982 Sm Zn":["Look across the tops of all four digits for a level line. Weight separates the zinc Small Date from its copper twin.","PCGS","https://www.pcgs.com/news/looking-for-those-lincoln-memorial-cent-small-dates"],"1982-D Lg Cu":["Denver used two metals for the Large Date. The older alloy contains 95 percent copper and weighs about 3.1 grams.","PCGS CoinFacts","https://www.pcgs.com/coinfacts/coin/3048"],"1982-D Lg Zn":["A D and a large date still leave two possibilities. A scale reading near 2.5 grams points toward the zinc version.","PCGS CoinFacts","https://www.pcgs.com/coinfacts/coin/3048"],"1982-D Sm Zn":["Denver struck three standard combinations that year. The Small Date in that trio weighs about 2.50 grams, just like the zinc Large Date.","PCGS CoinFacts","https://www.pcgs.com/coinfacts/coin/3048"],"1982-S":["While the circulation cent was changing metals, San Francisco struck its 1982 proofs in the familiar 95 percent copper alloy.","PCGS CoinFacts","https://www.pcgs.com/coinfacts/coin/details/93473"],"1998-S":["On proofs, collectors reverse the usual search. A narrow gap between A and M is the unusual spacing for 1998-S.","PCGS","https://www.pcgs.com/news/1998-s-and-1999-s-close-am-proof-cents"],"1999-S":["Collectors learned in 2005 that some 1999-S proofs carried a reverse intended for circulation cents. The tell is a tightly spaced AM.","PCGS","https://www.pcgs.com/news/1998-s-and-1999-s-close-am-proof-cents"],"2000-D":["Denver struck more than 8.77 billion cents dated 2000. Even at a million coins a day, counting them would take over 24 years.","PCGS CoinFacts","https://www.pcgs.com/coinfacts/coin/2000-d-1c-rd/3163"],"2009 ①":["The series opens with a log cabin like Lincoln’s birthplace near Nolin Creek in Kentucky. He was born there on February 12, 1809.","U.S. Mint","https://www.usmint.gov/learn/coins-and-medals/circulating-coins/penny/lincoln-bicentennial-one-cent-coins/birth-and-early-childhood-in-kentucky"],"2009-D ①":["The series opens with a log cabin like Lincoln’s birthplace near Nolin Creek in Kentucky. He was born there on February 12, 1809.","U.S. Mint","https://www.usmint.gov/learn/coins-and-medals/circulating-coins/penny/lincoln-bicentennial-one-cent-coins/birth-and-early-childhood-in-kentucky"],"2009-S ①":["The series opens with a log cabin like Lincoln’s birthplace near Nolin Creek in Kentucky. He was born there on February 12, 1809.","U.S. Mint","https://www.usmint.gov/learn/coins-and-medals/circulating-coins/penny/lincoln-bicentennial-one-cent-coins/birth-and-early-childhood-in-kentucky"],"2009 ②":["The Indiana scene catches young Lincoln taking a break from splitting rails. He uses a quiet moment to read.","U.S. Mint","https://www.usmint.gov/news/press-releases/20090421-mint-releases-rolls-of-second-redesigned-lincoln-one-cent-coins-on-may-14"],"2009-D ②":["The Indiana scene catches young Lincoln taking a break from splitting rails. He uses a quiet moment to read.","U.S. Mint","https://www.usmint.gov/news/press-releases/20090421-mint-releases-rolls-of-second-redesigned-lincoln-one-cent-coins-on-may-14"],"2009-S ②":["The Indiana scene catches young Lincoln taking a break from splitting rails. He uses a quiet moment to read.","U.S. Mint","https://www.usmint.gov/news/press-releases/20090421-mint-releases-rolls-of-second-redesigned-lincoln-one-cent-coins-on-may-14"],"2009 ③":["The Mint launched the third cent at Illinois’s Old State Capitol in Springfield, the same landmark shown behind Lincoln.","U.S. Mint","https://www.usmint.gov/news/press-releases/20090813-mint-launches-third-lincoln-bicentennial-one-cent-coin-at-old-state-capitol-in-springfield-illinois"],"2009-D ③":["The Mint launched the third cent at Illinois’s Old State Capitol in Springfield, the same landmark shown behind Lincoln.","U.S. Mint","https://www.usmint.gov/news/press-releases/20090813-mint-launches-third-lincoln-bicentennial-one-cent-coin-at-old-state-capitol-in-springfield-illinois"],"2009-S ③":["The Mint launched the third cent at Illinois’s Old State Capitol in Springfield, the same landmark shown behind Lincoln.","U.S. Mint","https://www.usmint.gov/news/press-releases/20090813-mint-launches-third-lincoln-bicentennial-one-cent-coin-at-old-state-capitol-in-springfield-illinois"],"2009 ④":["The unfinished Capitol dome is deliberate. It tells the story of Lincoln’s presidency while the Civil War divided the nation.","U.S. Mint","https://www.usmint.gov/news/press-releases/20091112-mint-releases-fourth-lincoln-bicentennial-one-cent-coin"],"2009-D ④":["The unfinished Capitol dome is deliberate. It tells the story of Lincoln’s presidency while the Civil War divided the nation.","U.S. Mint","https://www.usmint.gov/news/press-releases/20091112-mint-releases-fourth-lincoln-bicentennial-one-cent-coin"],"2009-S ④":["The unfinished Capitol dome is deliberate. It tells the story of Lincoln’s presidency while the Civil War divided the nation.","U.S. Mint","https://www.usmint.gov/news/press-releases/20091112-mint-releases-fourth-lincoln-bicentennial-one-cent-coin"],"2013-S":["A proof Lincoln cent joined four other coins in the Mint’s 2013 Birth Set, a keepsake introduced the previous year.","U.S. Mint","https://www.usmint.gov/news/press-releases/20130108-mint-releases-second-annual-birth-set-on-january-15"],"2014-S":["The Mint tucked a Lincoln cent into two different 2014 keepsakes, one for newborns and another for birthday celebrations.","U.S. Mint","https://www.usmint.gov/news/press-releases/20140107-mint-releases-annual-special-occasion-coin-sets-january-14"]}
 const storyYears=[...new Set(rows.map(r=>r.label.slice(0,4)))]
 function anotherYear(){
- const years=storyYears.filter(y=>y!==rec.label.slice(0,4)),year=years[Math.floor(Math.random()*years.length)]
- const positions=rows.filter(r=>r.label.startsWith(year)),entry=positions[Math.floor(Math.random()*positions.length)]
- choose(paired(entry,list.studio)||entry)
+ const pool=shownYears().filter(y=>y!==yearOf(rec))
+ visitYear(pool[Math.floor(Math.random()*pool.length)])
  el('surprise')?.focus({preventScroll:true})
 }
 function inspect(){
  if(rec.p&&!rec.plates.every(a=>slotImages[a.id]))return fetchRow(rec)
- let {label:l,plates:pl,p}=rec,y=nameOf(rec),cut=y.match(/^([0-9]{4}(?:-[DS])?)(.*)/),page=p?rec:paired(rec,rows),s=p?paired(rec,list.studio)||list.extra.find(q=>q.label===l):null
+ let {label:l,plates:pl,p}=rec,y=nameOf(rec),cut=y.match(/^([0-9]{4}(?:-[DS])?)(.*)/) 
  let notes={
  '1955 (DD)':['Doubling in the date','Follow the two outlines along the 5s, then check LIBERTY and the motto. On the back, inspect the field just left of the T in CENT.'],
  '1955':['A second 1955','Compare both 5s with the other 1955. The two photographs differ in lighting and surface color.'],
@@ -284,30 +592,29 @@ function inspect(){
  '1943-D':['A wartime issue','Look below the 4 for the D. Check the lettering, wheat lines and the rims on both sides.']
  }
  let text=notes[l]||[parseInt(l)<1959?'Wheat reverse':parseInt(l)<2009?'Memorial reverse':parseInt(l)===2009?'Bicentennial issue':'Shield reverse','Compare the portrait, date and lettering with the relief and fields on the reverse.']
- let studioTitle=rec.extra?'Numbered study':p?'Album crop':'Studio pair'
+ let studioTitle=rec.extra?'Studio study':p?'Individual crop':'Studio photo'
  let title=cut[1],suffix=cut[2].trim()
  const [fact,source,href]=stories[l]||stories[l.slice(0,4)]
  if(/1955 [AB]/.test(y))suffix='Study '+suffix
- main.innerHTML=`<div class="wrapper inspect"><section class="info"><div class="eyebrow">Lincoln cents &nbsp; / &nbsp; ${studioTitle}</div><h1 class="${title.includes('-')?'mint':''}">${title}${suffix?'<span>'+suffix+'</span>':''}</h1>
- <div class="note">${text[0]}</div><p>${text[1]}</p>
- <div class="smrow"><div class="small">${p?ref(rec)+' · Album crop':rec.msg||(matchMedia('(pointer:coarse)').matches?'Tap either face to magnify':'Move over either face to magnify')}</div>
- ${s?'<button class="open" id="cross">View studio '+(s.extra?'study':'pair')+' ↗</button>':!p&&page&&!rec.msg?'<button class="open" id="cross">'+ref(page)+' ↗</button>':''}</div>
- ${chevrons()}<div class="marks">${keys.map((k,i)=>'<button aria-pressed="'+(l===k)+'" data-key="'+i+'">'+nameOf({label:k})+'</button>').join('')}</div>
- <aside class="story" aria-label="From the history of ${l.slice(0,4)}"><strong class="eyebrow">Did you know?</strong><span></span><div><a target="_blank" rel="noopener noreferrer"></a><button id="surprise" title="Pick another year">${icon('M20 11a8 8 0 1 0-2 6M20 4v7h-7',17)}Surprise me</button></div></aside></section>
- ${pl.map((a,i)=>`<section class="plate"><div class="head"><b>${views[i]} <span> / ${i?'Back':'Front'}</span></b><span class="mono">${fmt(a.W)} × ${fmt(a.H)} px</span></div>
- <button class="face" id="face${i}" aria-label="Move over ${views[i]} to inspect, click to open full photograph"><img fetchpriority="high" src="${file(a,'v')}" style="--rim:${a.file?48:49.95/a.pad}%" alt="${y} ${views[i]}"><span id="tar${i}" class="target"></span></button>
+ main.innerHTML=`<div class="wrapper inspect">
+ <div class="studyHead">
+ <div aria-live="polite" aria-atomic="true"><h1>${title}${suffix?'<span>'+suffix+'</span>':''}</h1><div class="subtitle">${seriesLabel(l)} · <em>${studioTitle}</em></div></div>
+ ${issueStrip()}${chevrons()}</div>
+ ${rec.msg?'<p class="pairWarning">'+rec.msg+'</p>':''}
+  ${pl.map((a,i)=>`<section class="plate"><div class="head"><b>${views[i]} <span> / ${i?'Back':'Front'}</span></b><span class="mono">${fmt(a.W)} × ${fmt(a.H)} px</span></div>
+ <button class="face" id="face${i}" aria-label="Move over ${views[i]} to inspect, click to open full photograph"><img fetchpriority="high" src="${file(a,'v')}" style="--rim:${a.file?50*a.d/a.W:49.95/a.pad}%" alt="${y} ${views[i]}"><span id="tar${i}" class="target"></span></button>
  <button class="detail" id="mac${i}" aria-label="Enlarge ${views[i]} detail"><img src="${file(a)}" alt="${views[i]} close-up"><span class="expand">${expand}</span></button>
  <div class="tabs" id="tabs${i}">${presets(i,l).map(q=>'<button>'+q[0]+'</button>').join('')}</div>
  <div class="actions"><button class="open" id="orig${i}">${expand} &nbsp;${i?'Back':'Front'} · Full resolution</button>
- ${l==='1955 (DD)'&&!p&&!rec.extra?'<button class="open" id="crop'+i+'">Detail PNG ↗</button>'+(!i?'<button class="open" id="refShot" title="Detail of the alternate obverse photograph">Alternate PNG ↗</button>':''):''}</div></section>`).join('')}</div>`
- bindArrows()
+ ${l==='1955 (DD)'&&!p&&!rec.extra?'<button class="open" id="crop'+i+'">Detail PNG ↗</button>'+(!i?'<button class="open" id="refShot" title="Detail of the alternate obverse photograph">Alternate PNG ↗</button>':''):''}</div></section>`).join('')}
+ <div class="studyDetails"><section><div class="note">${text[0]}</div><p>${text[1]}</p></section><aside class="story" aria-label="From the history of ${l.slice(0,4)}"><strong class="eyebrow">Did you know?</strong><span></span><div><a target="_blank" rel="noopener noreferrer"></a><button id="surprise" title="Pick another year">${icon('M20 11a8 8 0 1 0-2 6M20 4v7h-7',17)}Surprise me</button></div></aside></div></div>`
+ bindIssues();bindArrows()
  $('.story span').textContent=fact
  const citation=$('.story a')
  citation.href=href;citation.textContent=(source==='American Numismatic Association'?'ANA':source)+' ↗'
  citation.title=source+' · Opens in a new tab'
  el('surprise').onclick=anotherYear
- if(el('cross'))el('cross').onclick=()=>choose(s||page)
- $$('.marks button').forEach((b,i)=>b.onclick=()=>choose(studio.find(s=>s.label===keys[i])))
+
  pl.forEach((a,i)=>{
  let face=el('face'+i)
  showDetail(i)
@@ -335,11 +642,11 @@ function album(){
  address()
  let r=rows.filter(q=>q.p===pg+1)
  const cap=['The opening page includes two positions labelled V.D.B. and a 1914-D position.','The 1922 Plain opening is empty. Look at the 1924-D and 1931-S positions.','The three 1943 positions stand out in the fifth row.','An additional 1955 sits in the unlabelled opening between two empty spaces.','The page distinguishes small and large dates in 1960 and 1970.','Two 1979-S slots and the 1982 varieties appear on this page.','Twelve years run from left to right, two dates per row.','The last full page of the Memorial series ends in 2007.','Four 2009-S positions show the reverse first. The final occupied row ends in 2014.']
- main.innerHTML=`<div class="wrapper"><div class="book"><section class="info"><div class="eyebrow">Album page ${pad(pg+1)} of 09</div><h1>${titles[pg]}</h1><div class="note">${r.length} filled positions</div><p>${cap[pg]}</p><p class="small">Select any occupied opening on either side to see both faces and their close-ups. Select View studio pair for finer detail where available.</p>${chevrons()}</section>
+ main.innerHTML=`<div class="wrapper"><div class="book"><section class="info"><div class="eyebrow">Album page ${pad(pg+1)} of 09</div><h1>${titles[pg]}</h1><div class="note">${r.length} filled positions</div><p>${cap[pg]}</p><p class="small">Select any occupied opening on either side to see both faces and their close-ups. A matching studio photograph opens automatically where available.</p>${chevrons()}</section>
  ${pages[pg].map((id,i)=>`<figure><div class="sheet"><img alt="Album page ${pg+1}, ${i?'back':'front'}" src="${file(arts[id],'v')}">${r.map((q,k)=>{let a=q.plates[q.revFirst?1-i:i];return '<button data-row="'+k+'" aria-label="'+nameOf(q)+' '+(i?'page back':'page front')+'" title="'+nameOf(q)+'" style="left:'+a.px*100+'%;top:'+a.py*100+'%;width:'+(pg===8&&i?8.1:9.4)+'%"></button>'}).join('')}</div><figcaption>${i?'Back':'Front'}<button class="open" data-side="${i}">${expand} &nbsp;Full page</button></figcaption></figure>`).join('')}</div>
  <div class="pagebar">${titles.map((t,i)=>'<button aria-pressed="'+(i===pg)+'"><b>'+pad(i+1)+'</b>'+t+'</button>').join('')}</div></div>`
  bindArrows()
- $$('[data-row]').forEach(b=>b.onclick=()=>choose(r[+b.dataset.row]))
+ $$('[data-row]').forEach(b=>b.onclick=()=>choose(preferred(r[+b.dataset.row])))
  $$('[data-side]').forEach((b,i)=>b.onclick=()=>zoom(pages[pg].map(k=>arts[k]),i,'Page '+(pg+1)))
  $$('.pagebar button').forEach((b,i)=>b.onclick=()=>{pg=i;album();scrollTo(0,0)})
 }
@@ -375,6 +682,7 @@ function zoom(a,i,title,p){
  if(!z.open)z.showModal()
  let f=a[i],src=file(f)
  zw=f.W;zh=f.H
+ zi.style.clipPath=f.file?'circle('+(f.d/f.W*50)+'%)':'none'
  zi.style.width=zw+'px';zi.style.height=zh+'px';zi.src=src;zi.alt=title
  el('ztitle').textContent=title+(a.length===2?' · '+(title.startsWith('Page ')?['Front','Back'][i]:views[i]):'')
  el('zlabel').textContent=fmt(zw)+' × '+fmt(zh)+' px   ·   '+(f.name||arts[f.file]?.name||'Gallery export')+(f.file?' · Album crop':'')
@@ -407,7 +715,7 @@ function grid(){
  let all=list[group].filter(r=>slug((r.label?nameOf(r)+' '+r.label+' '+(r.p?ref(r):''):r.name)).includes(query))
  el('found').textContent=all.length+' results'
  el('grid').innerHTML=all.map((r,i)=>group==='other'?`<button><img loading="lazy" class="photo" src="${file(r,'v')}" alt="">${r.name}</button>`:`<button><span class="twins">${r.plates.map(thumb).join('')}</span>${nameOf(r)}<span class="small">${r.p?ref(r):r.msg?(r.extra?'Verify pairing':'Check date'):'Studio pair'}</span></button>`).join('')||'<p>No match in this group. Try another year or choose Album positions.</p>'
- $$('#grid button').forEach((b,i)=>b.onclick=()=>{el('finder').close();if(group==='other')zoom([all[i]],0,'Album');else choose(all[i])})
+ $$('#grid button').forEach((b,i)=>b.onclick=()=>{el('finder').close();if(group==='other')zoom([all[i]],0,'Album');else choose(preferred(all[i]))})
 }
 el('search').onclick=()=>{el('query').value='';el('set').value='album';grid();el('finder').showModal();el('finder').scrollTop=0;el('query').focus()}
 el('query').oninput=el('set').onchange=grid
@@ -417,9 +725,11 @@ el('full').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen();
 $$('.close').forEach(b=>b.onclick=()=>b.closest('dialog').close())
 $$('nav button').forEach(b=>b.onclick=()=>setMode(b.dataset.mode))
 document.addEventListener('keydown',e=>{if(e.target.matches('input,select,textarea')||$('dialog[open]')||e.altKey||e.metaKey||e.ctrlKey)return
+ if(mode==='inspect'&&(e.key==='ArrowUp'||e.key==='ArrowDown')){e.preventDefault();changeYear(e.key==='ArrowUp'?-1:1,false);return}
  if(e.key==='ArrowRight'||e.key==='ArrowLeft')step(e.key==='ArrowRight'?1:-1)
 })
-let t;window.addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(()=>{if(z.open)zoom(zset,znum,ztag);else if(mode==='inspect'&&el('mac0'))focusState.forEach((p,i)=>showDetail(i,p[0]==='Custom'?p:null));else if(mode==='compare')compare()},120)})
+let t;window.addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(()=>{if(mode==='inspect')highlightYear()
+ if(z.open)zoom(zset,znum,ztag);else if(mode==='inspect'&&el('mac0'))focusState.forEach((p,i)=>showDetail(i,p[0]==='Custom'?p:null));else if(mode==='compare')compare()},120)})
 el('filmOpen').onclick=()=>{el('film').showModal();$('video').play().catch(()=>{})}
 el('film').onclose=()=>$('video').pause()
 function address(){
@@ -429,7 +739,7 @@ function address(){
 }
 function route(){
  const token=location.hash.slice(1),item=studio.find(q=>'studio-'+q.plates[0].id===token)||rows.find(q=>q.id===token)
- if(item)return choose(item)
+ if(item)return choose(preferred(item))
  if(/^page-[1-9]$/.test(token)){pg=Number(token.slice(-1))-1;return setMode('album')}
  if(token==='compare-1955')return setMode('compare')
  choose(studio.find(s=>s.label===keys[0]))
