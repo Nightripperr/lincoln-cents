@@ -550,27 +550,30 @@ html[data-mode=compare]{--base:#10171a;--ink:#f5efe6;--mut:#bcc2be;--line:#fffff
 }
 @media (prefers-reduced-motion:no-preference){.plane.loaded .scan{animation:reveal .17s ease-out both}@keyframes reveal{from{opacity:.7}to{opacity:1}}}
 
-</style></head>
+.collection-audit{display:flex;align-items:center;justify-content:center;gap:12px 24px;flex-wrap:wrap;padding:12px var(--unit);border-bottom:1px solid var(--line);font-size:14px;line-height:1.35;color:var(--ink)}.collection-audit span{color:var(--mut)}.collection-audit button{color:var(--ink);text-decoration:underline;text-underline-offset:3px;min-height:28px}.identity h1.ddo span{display:block;font-size:.32em;line-height:1.13;letter-spacing:-.025em;margin-left:0;overflow-wrap:normal}@media(max-width:700px){.collection-audit{font-size:12px;gap:4px 12px;text-align:center}.collection-audit strong{width:100%}.identity h1.ddo span{font-size:.48em}}</style></head>
 <body>
 <header><div class="brand"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><defs><g id="wheat" stroke="currentColor" stroke-width="1.1"><path d="M23 45C5 36 3 24 9 6M16 39Q6 38 2 28M11 33Q3 30 1 21M8 26Q1 22 2 14M7 19Q3 14 5 6M7 14Q13 10 13 2M8 21Q14 15 16 9M10 29Q14 24 14 19M14 35Q18 29 16 25"/></g></defs><use href="#wheat"/><use href="#wheat" transform="translate(48 0) scale(-1 1)"/><text x="24" y="31" font-family="Baskerville" font-size="20" text-anchor="middle" fill="currentColor">1¢</text></svg>The Lincoln Cent Collection</div>
 <nav aria-label="Viewing modes"><button id="home"><svg width="16" height="16" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 11 12 2 22 11M5 9V21H10V14H14V21H19V9"/></svg>Home</button><button data-mode="inspect">Loupe</button><button data-mode="album">Album</button><button data-mode="compare">1955 comparison</button></nav>
 <div class="topright"><button id="search"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg>Index</button><button id="full" aria-label="Toggle full screen" title="Full screen"></button></div></header>
-<div id="catalog"><aside id="years" aria-label="Browse cents by year">
+<div class="collection-audit" aria-label="Collection completeness"><strong>1909–2014 · 315 coins · 99.7% of printed album openings filled</strong><span>Only missing opening: 1922 Plain (No D)</span><button id="auditOpen">Collection details ↗</button></div><div id="catalog"><aside id="years" aria-label="Browse cents by year">
  <div class="yearTop"><div><b>Years</b><span id="yearTip">1909 – 2014</span></div>
  <label><svg width="15" height="15" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg><input id="yearJump" inputmode="numeric" maxlength="4" type="text" placeholder="Find a year" autocomplete="off" title="Enter a year between 1909 and 2014" aria-label="Jump to year, 1909 through 2014"></label></div>
  <div class="yearDeck"><div id="yearScroll" role="group" aria-label="Select a year"></div><div id="scrub" title="Drag to a year, release to inspect" role="slider" aria-label="Drag or use arrows to browse years" aria-orientation="vertical" tabindex="0"><span></span><output id="readYear"></output></div></div>
  <label class="yearBase" title="Show only individual studio photographs"><input type="checkbox" id="studioOnly" aria-label="Studio photographs only"><span>Studio<small> only</small></span><span id="studioCaption" role="status"></span></label>
  </aside><main></main></div>
-<footer><span>1909–2014 &nbsp; · &nbsp; 315 album positions</span><button id="filmOpen">Watch the film &nbsp;▷</button><button id="notesOpen">Photo notes ↗</button></footer>
+<footer><span>1909–2014 &nbsp; · &nbsp; 315 coins · 1922 Plain missing</span><button id="filmOpen">Watch the film &nbsp;▷</button><button id="notesOpen">Photo notes ↗</button></footer>
 <dialog id="finder" aria-label="Collection index"><div class="dialoghead row"><strong>Collection index</strong><button class="circle close" aria-label="Close index">✕</button></div>
 <div class="fields"><select id="set" aria-label="Image group"><option value="studio">Studio photographs · 133</option><option value="album">Album positions · 315</option><option value="extra">Numbered studies · 13</option></select><input type="search" id="query" placeholder="Search by year or mintmark" aria-label="Search photographs"><span class="small" id="found" role="status"></span></div><div id="grid"></div></dialog>
 <dialog id="zoom" aria-label="Photograph viewer"><div class="dialoghead row"><div><strong id="ztitle"></strong><p id="zlabel" class="small"></p></div><button class="circle close" aria-label="Close photograph">✕</button></div><div id="viewport" tabindex="0" aria-label="Drag to pan, scroll to zoom or use the arrow and plus or minus keys"><div id="zimage"></div></div>
 <div class="ctrl"><button class="circle" id="less" aria-label="Zoom out">−</button><input type="range" min="0" max="1000" id="scale" aria-label="Zoom level"><button class="circle" id="more" aria-label="Zoom in">+</button><button id="fit">Fit</button><button id="pixel" title="One source pixel per screen pixel">1:1</button><span id="percent" class="mono"></span><button id="orient" title="Toggle alignment without altering the original JPEG">As shot</button><button id="swap">Other side</button><a id="save" download>Save photo</a></div></dialog>
 <dialog id="film" aria-label="A tour of the album"><div class="dialoghead row"><strong>Across the album</strong><button class="circle close" aria-label="Close film">✕</button></div><video style="display:block;width:100%;height:calc(100% - 90px);object-fit:contain" controls playsinline muted preload="none" src="album-film.mp4" aria-label="Silent film of Lincoln cents in the album"></video></dialog>
-<dialog id="notes" aria-label="Photo notes"><div class="dialoghead row"><strong>Reading the photographs</strong><button class="circle close" aria-label="Close notes">✕</button></div>
+<dialog id="notes" aria-label="Photo notes"><div class="dialoghead row"><strong>Collection details &amp; photo notes</strong><button class="circle close" aria-label="Close notes">✕</button></div>
 <div style="padding:4vh var(--unit);margin:auto;max-width:890px;display:grid;gap:19px">
 <h2>Two sides, one position</h2>
-<p>The nine album fronts show 315 occupied openings. The 1922 Plain opening, two unlabelled openings on page four and all six 2015–16 openings look empty. One additional 1955 is in an unlabelled opening on page four. The December 2024 photographs document that session only.</p>
+<h2>Collection completeness · 1909–2014</h2>
+<p><strong>315 coins · 314 of 315 printed album openings filled (99.7%).</strong> The photographed album shows every regular Wheat cent date-and-mint position (140), plus all 174 later printed positions through 2014. The extra 1955 Doubled Die Obverse brings the total to 315.</p>
+<p><strong>Only missing printed opening: 1922 Plain (1922-D No D).</strong> Two unused, unlabelled openings on page four and the six 2015–2016 positions are outside this count.</p>
+<p><strong>Optional varieties:</strong> a 1972 Doubled Die Obverse and 1969-S Doubled Die Obverse are not separately identified; nor are other specialist varieties, such as the 1958 DDO, 1983 DDR, 1984 DDO and 1995 DDO. A second 1981-S proof mintmark type is not separately documented. This is an album date-and-mint collection, not a comprehensive die-variety or proof set. Variety identifications and the 1955 DDO attribution are based on the photographs, not independent certification.</p>
 <p>Album puts the two sides of each coin together in front-page order. In the original sheets, the first eight backs run bottom to top. The ninth back runs right to left. Four 2009-S coins show the reverse on the front of the page. The paired views correct for each of these turns without mirroring the lettering.</p>
 <p>Choose a date or drag the copper marker along the year scale. Select a mint or variety, then click a coin or its detail to zoom. Use the wheel, pinch or the zoom controls. Touch 1:1 to map one source pixel to a display pixel. As shot switches off fine straightening. Use Original JPEG or Original page for the entire photograph.</p>
 <p>All 292 studio photographs and 18 album photographs retain the original JPEG image data. Only identifying metadata was removed. Each coin is centered and rotated for display. Thumbnails are for navigation and appear while the original loads. The album photographs record fewer pixels per coin than the studio portraits. Extra magnification cannot add detail.</p>
@@ -589,7 +592,7 @@ const fmt=n=>n.toLocaleString('en-US'),pad=n=>String(n).padStart(2,0)
 const file=a=>a.url||(['241','242'].includes(a.id)?'original-'+a.id+'.jpg':'https://github.com/Nightripperr/lincoln-cents/releases/download/originals/'+(a.file||a.id)+'.jpg')
 const list={studio:studio.filter(r=>!r.extra),extra:studio.filter(r=>r.extra),album:rows,other:Object.values(arts).filter(a=>!a.d)}
 const paired=(r,arr)=>arr.find(q=>q.label===r.label&&!q.msg)
-const nameOf=r=>r.label==='1955 (DD)'?'1955 A':r.label==='1955'?'1955 B':r.label.replace('1979-S (2)','1979-S B').replace('1909-S VDB','1909-S V.D.B.').replace('1909-VDB','1909 V.D.B.')
+const nameOf=r=>r.label==='1955 (DD)'?'1955 Doubled Die Obverse':r.label.replace('1979-S (2)','1979-S B').replace('1909-S VDB','1909-S V.D.B.').replace('1909-VDB','1909 V.D.B.')
 const ref=r=>'Page '+r.p+' · Row '+(1+Math.floor(r.j/6))+' · Slot '+(1+r.j%6)
 const views=['Obverse','Reverse'],keys=['1955 (DD)','1909-S VDB','1914-D','1943-D','1955']
 const presets=(side,l)=>{
@@ -629,7 +632,7 @@ const arranged=new Map(yearList.map(y=>{
  if(y===1955)records.unshift(...records.splice(records.findIndex(r=>r.label===keys[0]),1))
  return [y,records]
 }))
-const issueName=r=>r.msg&&!r.extra?nameOf(r)+' study':nameOf(r).replace(/^1979-S$/,'1979-S A')
+const issueName=r=>{const n=r.label==='1955 (DD)'?'1955 DDO':nameOf(r).replace(/^1979-S$/,'1979-S A');return r.msg&&!r.extra?n+' study':n}
 const studioEntries=y=>dated(studio,y).sort((a,b)=>Number(!!a.extra)-Number(!!b.extra))
 const issues=y=>studioFilter.checked?studioEntries(y):arranged.get(y)||[]
 const shownYears=()=>yearList.filter(y=>issues(y).length)
@@ -872,17 +875,27 @@ function inspect(){
 
  let {label:l,plates:pl,p}=rec,y=nameOf(rec),cut=y.match(/^([0-9]{4}(?:-[DS])?)(.*)/) 
  let notes={
- '1955 (DD)':['Doubling in the date','Follow the two outlines along the 5s, then check LIBERTY and the motto. On the back, inspect the field just left of the T in CENT.'],
- '1955':['A second 1955','Compare both 5s with the other 1955. The two photographs differ in lighting and surface color.'],
- '1909-S VDB':['The initials at six o’clock','Check the position of the S below the date. Turn to the lower reverse for the three initials between the wheat stems.'],
- '1914-D':['The Denver mintmark','Inspect the D below the date and the dark patches around the 4. Compare the lines in the wheat ears on the back.'],
+ '1955 (DD)':['Major doubled-die variety','Strong doubling is visible in the date, LIBERTY and motto; attributed as the 1955 Doubled Die Obverse from the photos, pending independent authentication.'],
+ '1955':['Regular Philadelphia issue','Distinct from the additional 1955 Doubled Die Obverse.'],
+ '1909-S VDB':['Key date · San Francisco V.D.B.','Check the position of the S below the date. Turn to the lower reverse for the three initials between the wheat stems.'],
+ '1914-D':['Key date · Denver','Inspect the D below the date and the dark patches around the 4. Compare the lines in the wheat ears on the back.'],
+ '1909-S':['Key date · San Francisco','The S is beneath the date; this issue is distinct from the 1909-S V.D.B.'],
+ '1931-S':['Key date · San Francisco','A low-mintage Wheat cent. Inspect the mintmark and both surfaces.'],
+ '1924-D':['Scarce date · Denver','Examine the D beneath the date and compare the album position; studio pairing remains provisional.'],
+ '1926-S':['Scarce date · San Francisco','Examine the S below the date, strike and surfaces.'],
+ '1911-S':['Scarce early San Francisco issue','Inspect the date, mintmark and both surfaces.'],
+ '1912-S':['Scarce early San Francisco issue','Inspect the date, mintmark and both surfaces.'],
+ '1913-S':['Scarce early San Francisco issue','Inspect the date, mintmark and both surfaces.'],
+ '1914-S':['Scarce date · San Francisco','Inspect the S below the date and both surfaces.'],
+ '1915-S':['Scarce date · San Francisco','Inspect the S below the date and both surfaces.'],
+ '1922-D':['Denver issue · D mintmark','This is the regular 1922-D; the separate 1922 Plain opening is empty.'],
  '1943-D':['A wartime issue','Look below the 4 for the D. Check the lettering, wheat lines and the rims on both sides.']
  }
  let text=notes[l]||[parseInt(l)<1959?'Wheat reverse':parseInt(l)<2009?'Memorial reverse':parseInt(l)===2009?'Bicentennial issue':'Shield reverse','Compare the portrait, date and lettering with the relief and fields on the reverse.']
  let studioTitle=rec.extra?'Studio study':p?'Individual crop':'Studio photo'
  let title=cut[1],suffix=cut[2].trim()
  const [fact,source,href]=stories[l]||stories[l.slice(0,4)]
- if(/1955 [AB]/.test(y))suffix='Study '+suffix
+
 
  const slot=p?rec:paired(rec,rows)
  const named=slot&&paired(slot,list.studio)
@@ -895,7 +908,7 @@ function inspect(){
  main.innerHTML=`<div class="wrapper inspect">
  <div class="caption">
  <div class="identity" aria-live="polite" aria-atomic="true"><div class="eyebrow">${seriesLabel(l)} &nbsp; / &nbsp; ${p?'Album detail':rec.extra?'Studio study':'Studio pair'}</div>
- <h1 class="${title.includes('-')?'mint':''}">${title}${suffix?'<span>'+suffix+'</span>':''}</h1></div>
+ <h1 class="${title.includes('-')?'mint':''}${l==='1955 (DD)'?' ddo':''}">${title}${suffix?'<span>'+suffix+'</span>':''}</h1></div>
  <div class="guide"><div class="note">${text[0]}</div><p>${text[1]}</p></div>
  <div class="zoomTip">${magnify}<span>${matchMedia('(hover:hover)').matches?'Hover for detail. Click to zoom.':'Tap a coin to zoom. Pinch or drag.'}</span></div>
  ${chevrons()}${issueStrip()}
@@ -951,7 +964,7 @@ function inspect(){
 function album(){
  address()
  let r=rows.filter(q=>q.p===pg+1)
- const cap=['The opening page includes two positions labelled V.D.B. and a 1914-D position.','The 1922 Plain opening is empty. Look at the 1924-D and 1931-S positions.','The three 1943 positions stand out in the fifth row.','An additional 1955 sits in the unlabelled opening between two empty spaces.','The page distinguishes small and large dates in 1960 and 1970.','Two 1979-S slots and the 1982 varieties appear on this page.','Twelve years run from left to right, two dates per row.','The last full page of the Memorial series ends in 2007.','Four 2009-S positions show the reverse first. The final occupied row ends in 2014.']
+ const cap=['The opening page includes two positions labelled V.D.B. and a 1914-D position.','The 1922 Plain opening is empty. Look at the 1924-D and 1931-S positions.','The three 1943 positions stand out in the fifth row.','The additional 1955 Doubled Die Obverse sits in the unlabelled opening between two spare spaces.','The page distinguishes small and large dates in 1960 and 1970.','Two 1979-S slots and the 1982 varieties appear on this page.','Twelve years run from left to right, two dates per row.','The last full page of the Memorial series ends in 2007.','Four 2009-S positions show the reverse first. The final occupied row ends in 2014.']
 
  const selected=rec.p?rec:paired(rec,rows)
  const plate=pages[pg]
@@ -976,7 +989,7 @@ function compare(){
  main.innerHTML=`<div class="wrapper compare"><div class="row"><h1>Two 1955 cents</h1><div class="tabs">${['Date + CENT','LIBERTY + wheat','Motto + rim'].map((n,i)=>'<button aria-pressed="'+(i===splitIdx)+'">'+n+'</button>').join('')}</div></div>
  <p>Slide each divider to compare the two photographs. The upper strip shows the front and the lower strip shows the back.</p>
  ${[0,1].map(s=>`<section><div class="row"><button class="open" data-comp="0">A &nbsp;·&nbsp; Open both sides ↗</button><b>${views[s]}</b><button class="open" data-comp="1">B &nbsp;·&nbsp; Open both sides ↗</button></div>
- <div class="split" style="--at:50%">${picture(studies[1].plates[s],"Study B "+views[s])}<span class="slide">${picture(studies[0].plates[s],"Study A "+views[s])}</span><span class="dial"><i>↔</i></span><input type="range" min="0" max="100" value="50" aria-label="${views[s]} comparison divider"></div></section>`).join('')}<p class="small" style="margin-top:16px">A shows strong doubling. B is the other 1955 photograph. Alignment and lighting differ. Neither coin serves as an authenticated reference.</p></div>`
+ <div class="split" style="--at:50%">${picture(studies[1].plates[s],"Regular 1955 "+views[s])}<span class="slide">${picture(studies[0].plates[s],"1955 Doubled Die Obverse "+views[s])}</span><span class="dial"><i>↔</i></span><input type="range" min="0" max="100" value="50" aria-label="${views[s]} comparison divider"></div></section>`).join('')}<p class="small" style="margin-top:16px">The added 1955 Doubled Die Obverse (photo attribution) shows strong doubling; the other is the regular 1955. Alignment and lighting differ. Neither is a certified reference.</p></div>`
  refreshAll(main)
  $$('.compare .tabs button').forEach((b,i)=>b.onclick=()=>{splitIdx=i;compare()})
  $$('[data-comp]').forEach(b=>b.onclick=()=>choose(studies[+b.dataset.comp]))
@@ -1056,7 +1069,7 @@ function grid(){
 }
 el('search').onclick=()=>{el('query').value='';el('set').value='album';grid();el('finder').showModal();el('finder').scrollTop=0;el('query').focus()}
 el('query').oninput=el('set').onchange=grid
-el('notesOpen').onclick=()=>el('notes').showModal()
+el('notesOpen').onclick=el('auditOpen').onclick=()=>el('notes').showModal()
 el('full').innerHTML=expand
 el('full').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen();else root.requestFullscreen()}
 $$('.close').forEach(b=>b.onclick=()=>b.closest('dialog').close())
