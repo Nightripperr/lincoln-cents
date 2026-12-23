@@ -231,7 +231,7 @@ section[tabindex="-1"]:focus{outline:none}
 .folio{display:grid;grid-template-columns:32% 1fr;align-items:center;gap:6%;margin:0 auto 44px;max-width:1140px}
 .folio aside p{font-size:16px;line-height:1.55;margin:12px 0 18px;color:#d0c4b5}
 .folio aside a{color:var(--cu);text-decoration:underline}
-#realbook{width:100%;margin-bottom:20px;cursor:zoom-in}#realbook img{width:100%;display:block}
+#realbook{width:100%;margin-bottom:20px;cursor:default}#realbook img{width:100%;display:block}
 .leafboard{container-type:inline-size;color:#35251a;background:linear-gradient(90deg,#b99372,#dec4a8 5%,#b39273 6%,#ead2b8 8%,#f6e5d1 70%,#ead3b9);padding:3% 3% 3% 8%;border-radius:3px 18px 18px 3px;box-shadow:0 3px #a98a71,0 6px #65503f,0 12px 28px #0007;position:relative}
 .leafboard:before{content:"";position:absolute;left:2%;width:3%;inset-block:0;background:radial-gradient(circle closest-side,#201812 80%,#ad8566 90%,transparent) center/100% 33.33%}
 #leafname{text-align:center;text-transform:uppercase;font:bold 3cqw Georgia;letter-spacing:.14em;margin-bottom:4cqw}
@@ -340,7 +340,7 @@ section[tabindex="-1"]:focus{outline:none}
 <div class="sectiontitle"><div><div class="smallcap">Nine pages · Both sides</div><h2>The album is included</h2></div><button class="linebutton" id="overview"><svg class="ic"><use href="#grid"/></svg>All pages</button></div>
 <div class="pages" role="group" aria-label="Pick an album page"></div>
 <div class="pageinfo"><h3 id="albumtitle"></h3><p id="pagecopy"></p></div>
-<div class="folio"><aside><button id="realbook" aria-label="Enlarge original album photograph"><img loading="lazy" src="./album-open.jpg" alt="The actual open album, showing the 1935–1946 page"></button><h3>Inside the book</h3><p>All nine pages come with the coins. Select a coin to inspect both sides.</p><p>This reconstruction uses individual studio photographs wherever we can match both sides. The other openings use full-rim views from the original album photos. Flip the page to see the other side in the same slot.</p><a href="../#studio-241">Open the 1955 in the loupe ↗</a></aside><div class="leafboard"><div id="leafname"></div><div id="leafFlip" role="group" aria-label="Side of reconstructed page"><button aria-pressed="true">Front</button><button aria-pressed="false">Back</button></div><div id="upright"></div></div></div>
+<div class="folio"><aside><div id="realbook"><img loading="lazy" src="./album-open.jpg" alt="The actual open album, showing the 1935–1946 page"></div><h3>Inside the book</h3><p>Scroll down to see photos.</p></aside><div class="leafboard"><div id="leafname"></div><div id="leafFlip" role="group" aria-label="Side of reconstructed page"><button aria-pressed="true">Front</button><button aria-pressed="false">Back</button></div><div id="upright"></div></div></div>
 <div class="traytools"><div id="sides" role="group" aria-label="Album display"><button aria-pressed="true">Pairs</button><button aria-pressed="false">Obverse</button><button aria-pressed="false">Reverse</button></div><button class="textbutton" id="originals" aria-expanded="false" aria-controls="leaves">Original page photos</button></div>
 <p id="traytip">Select a coin to inspect the details on both sides.</p>
 <div id="tray"></div>
@@ -662,7 +662,6 @@ function drawDetails(){
  displayPhotos(r,serial)
 }
 function pick(i){active=(i+rows.length)%rows.length;usingStudy=true;drawDetails()}
-$('#realbook').onclick=()=>showImage('Original album photograph',$('#realbook img').src)
 function drawBook(i){
  const grid=$('#upright');grid.replaceChildren()
  $('#leafname').textContent='Lincoln cents · '+titles[i]
