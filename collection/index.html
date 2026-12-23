@@ -591,6 +591,7 @@ function renderTray(){
  const tray=$('#tray');tray.replaceChildren();tray.classList.toggle('single',trayMode!==0)
  $('#priorpage').disabled=albumPage===0;$('#nextpage').disabled=albumPage===8
  $('#pagenumber').textContent='Page '+(albumPage+1)+' / 9'
+ $('#traytip').textContent='Page '+(albumPage+1)+' of 9 · '+titles[albumPage]+' · Select a coin to inspect both sides.'
  for(let n=0;n<(albumPage===8?30:36);n++){
   const id='p'+(albumPage+1)+'r'+(1+Math.floor(n/6))+'c'+(n%6+1)
   const i=rows.findIndex(v=>v[0]===id)
@@ -606,6 +607,15 @@ function renderTray(){
   
  }
 }
+function turnAlbumPage(direction){
+ const next=albumPage+direction
+ if(next<0||next>=titles.length)return
+ choosePage(next)
+ const target=$('.traytools')
+ target.tabIndex=-1
+ target.focus({preventScroll:true})
+ target.scrollIntoView({block:'start',behavior:'instant'})
+}
 function setupCollection(){
  const select=$('#keydate')
  for(let key of ['1909-S VDB','1909-S','1909-VDB','1910-S','1911-S','1912-S','1913-S','1914-D','1914-S','1915-S','1922-D','1924-D','1926-S','1931-S','1943','1943-D','1943-S','1955 · extra']){
@@ -617,8 +627,8 @@ function setupCollection(){
   trayMode=j;all('#sides button').forEach((v,i)=>v.setAttribute('aria-pressed',i===j));renderTray()
  })
  $('#originals').onclick=()=>togglePages($('#leaves').hidden)
- $('#priorpage').onclick=()=>{choosePage(albumPage-1);jump('#album')}
- $('#nextpage').onclick=()=>{choosePage(albumPage+1);jump('#album')}
+ $('#priorpage').onclick=()=>turnAlbumPage(-1)
+ $('#nextpage').onclick=()=>turnAlbumPage(1)
 }
 function coinRef(r){
  return '#coin-'+r[1].normalize('NFKC').toLowerCase().replace(/[^a-z0-9]+/g,'-')
