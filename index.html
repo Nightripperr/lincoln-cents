@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="UTF-8"><title>The Lincoln Cent Collection · 1909–2014</title>
+<!doctype html><html lang="en"><head><script>if(!location.hash && !location.search) location.replace('./collection/')</script><meta charset="UTF-8"><title>The Lincoln Cent Collection · 1909–2014</title>
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Scroll from 1909 to 2014 and choose a Lincoln cent. Inspect front and back photographs, enlarge the date and mintmark, and discover the history of each issue."><meta name="theme-color" content="#10171a"><link rel="preconnect" href="https://github.com"><link rel="icon" href="data:,">
 <style>
 :root{--base:#10171a;--ink:#f5efe6;--mut:#bcc2be;--line:#ffffff27;--accent:#f1b891;--ser:Baskerville,'Times New Roman',serif;--sans:'Avenir Next',Arial,sans-serif;--unit:clamp(20px,4vw,90px)}
@@ -827,7 +827,8 @@ track.onkeydown=e=>{
  const n={ArrowDown:1,ArrowUp:-1,Home:-200,End:200,PageDown:10,PageUp:-10}[e.key]
  if(n){e.stopPropagation();e.preventDefault();changeYear(n,false)}
 }
-el('home').onclick=()=>{
+el('home').onclick=()=>location.assign('./collection/');
+function resetLoupe(){
  studioFilter.checked=false;jump.value='';jump.removeAttribute('aria-invalid');renderYears()
  splitIdx=0;pg=0
  choose(studio.find(r=>r.label===keys[0]&&!r.extra))

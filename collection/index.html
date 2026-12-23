@@ -227,7 +227,22 @@ section[tabindex="-1"]:focus{outline:none}
 .coin .tiny{clip-path:circle(43.5%)}
 @media(max-width:700px){.reflink{width:100%;justify-content:space-between}#detailsides{margin-top:16px}}
 
-.collection-audit{font-size:clamp(15px,1.15vw,20px)!important;line-height:1.5!important;margin:0 0 1.1rem!important}.collection-audit a{text-decoration:underline;text-underline-offset:3px}#coverage{scroll-margin-top:100px}</style></head>
+.collection-audit{font-size:clamp(15px,1.15vw,20px)!important;line-height:1.5!important;margin:0 0 1.1rem!important}.collection-audit a{text-decoration:underline;text-underline-offset:3px}#coverage{scroll-margin-top:100px}
+.folio{display:grid;grid-template-columns:32% 1fr;align-items:center;gap:6%;margin:0 auto 44px;max-width:1140px}
+.folio aside p{font-size:16px;line-height:1.55;margin:12px 0 18px;color:#d0c4b5}
+.folio aside a{color:var(--cu);text-decoration:underline}
+#realbook{width:100%;margin-bottom:20px;cursor:zoom-in}#realbook img{width:100%;display:block}
+.leafboard{container-type:inline-size;color:#35251a;background:linear-gradient(90deg,#b99372,#dec4a8 5%,#b39273 6%,#ead2b8 8%,#f6e5d1 70%,#ead3b9);padding:3% 3% 3% 8%;border-radius:3px 18px 18px 3px;box-shadow:0 3px #a98a71,0 6px #65503f,0 12px 28px #0007;position:relative}
+.leafboard:before{content:"";position:absolute;left:2%;width:3%;inset-block:0;background:radial-gradient(circle closest-side,#201812 80%,#ad8566 90%,transparent) center/100% 33.33%}
+#leafname{text-align:center;text-transform:uppercase;font:bold 3cqw Georgia;letter-spacing:.14em;margin-bottom:4cqw}
+#upright{display:grid;grid-template-columns:repeat(6,1fr);gap:3.4cqw 0;align-items:start}
+#upright>*{min-width:0;color:inherit;text-align:center;font:600 1.95cqw/1.13 Arial;overflow-wrap:anywhere;padding:0 .2cqw}
+#upright .well{display:block;width:13cqw;aspect-ratio:1;border-radius:50%;overflow:hidden;margin:0 auto 1.25cqw;background:#241b16;box-shadow:0 1px 1px #fff9,inset 0 2px 5px #000b}
+#upright .tiny{width:100%;clip-path:circle(44%);scale:1.14}
+#upright button:hover .well,#upright button:focus-visible .well{outline:2px solid #a64f21;outline-offset:2px}
+#upright .rare{color:#792e0e}
+@media(max-width:800px){.folio{display:flex;flex-direction:column;gap:24px}.leafboard{width:100%}#realbook{float:left;width:42%;margin:0 16px 10px 0}.folio aside p{font-size:14px}.folio aside h3{font-size:24px}}
+</style></head>
 <body id="top"><a class="skip" href="#index">Skip to date index</a>
 <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
 <symbol id="wheat" viewBox="0 0 22 54"><g fill="currentColor"><path d="M19 53C3 43 1 23 14 1Q-3 33 20 51Z"/>
@@ -246,8 +261,8 @@ section[tabindex="-1"]:focus{outline:none}
 <div class="smallcap">A private collection</div>
 <h1>Lincoln Cent<br>Collection</h1>
 <div class="dates">1909 <span>✦</span> 2014</div>
-<p>From the first Wheat cents to the Union Shield. 315 coins across nine album pages, offered together as one lot.</p>
-<p class="collection-audit"><strong>99.7% of printed openings filled through 2014.</strong><br>Only missing opening: 1922 Plain (No D). <a href="#coverage">Collection details ↓</a></p><a href="#index" class="copper"><svg class="ic"><use href="#loupe"/></svg>Explore the coins</a>
+<p>All 315 coins and the nine-page album are included. The collection spans the first Wheat cents through the Union Shield.</p>
+<p class="collection-audit"><strong>314 of 315 printed openings filled through 2014.</strong><br>Only the 1922 Plain (No D) is missing. <a href="#coverage">Collection details ↓</a></p><a href="#index" class="copper"><svg class="ic"><use href="#loupe"/></svg>Explore the coins</a>
 </div>
 <div class="engraving"><button class="art" aria-label="Magnify the Lincoln engraving. Move the lens with the arrow keys." aria-pressed="false"><img fetchpriority="high" src="./lincoln.webp" width="1120" height="1408" alt="A copper engraving of Abraham Lincoln in profile"><span class="glass"></span></button>
 <div class="legend"><svg class="ic"><use href="#loupe"/></svg><span>Magnify engraving</span></div></div>
@@ -268,20 +283,21 @@ section[tabindex="-1"]:focus{outline:none}
 <p class="indexnote">Names follow the album and archive labels. The coins are ungraded. Dates, mintmarks, metals and varieties have no independent authentication here.</p>
 </section>
 <section id="album" class="section wrap">
-<div class="sectiontitle"><div><div class="smallcap">Nine pages · Both sides</div><h2>The album</h2></div><button class="linebutton" id="overview"><svg class="ic"><use href="#grid"/></svg>All pages</button></div>
+<div class="sectiontitle"><div><div class="smallcap">Nine pages · Both sides</div><h2>The album is included</h2></div><button class="linebutton" id="overview"><svg class="ic"><use href="#grid"/></svg>All pages</button></div>
 <div class="pages" role="group" aria-label="Pick an album page"></div>
 <div class="pageinfo"><h3 id="albumtitle"></h3><p id="pagecopy"></p></div>
+<div class="folio"><aside><button id="realbook" aria-label="Enlarge original album photograph"><img loading="lazy" src="./album-open.jpg" alt="The actual open album, showing the 1935–1946 page"></button><h3>Inside the book</h3><p>All nine pages come with the coins. Select a coin to inspect both sides.</p><p>The straightened page is a digital reconstruction using individual studio photographs and album crops. The original page photos below show placement and condition.</p><a href="../#studio-241">Open the 1955 in the loupe ↗</a></aside><div class="leafboard"><div id="leafname"></div><div id="upright"></div></div></div>
 <div class="traytools"><div id="sides" role="group" aria-label="Album display"><button aria-pressed="true">Pairs</button><button aria-pressed="false">Obverse</button><button aria-pressed="false">Reverse</button></div><button class="textbutton" id="originals" aria-expanded="false" aria-controls="leaves">Original page photos</button></div>
 <p id="traytip">Select a coin to inspect the details on both sides.</p>
 <div id="tray"></div>
 <div id="leaves" hidden><div class="book"><figure><button class="sheet" id="front"><img alt="Album front"></button><figcaption>Page front</figcaption></figure><figure><button class="sheet" id="back"><img alt="Album back"></button><figcaption>Page back</figcaption></figure></div>
 <p id="mapping"></p></div><div class="traynav"><button id="priorpage">← Previous page</button><span class="smallcap" id="pagenumber"></span><button id="nextpage">Next page →</button></div></section>
 <section class="section wrap" id="lot"><div class="sectiontitle"><div><div class="smallcap">Before bidding</div><h2>Lot details</h2></div></div>
-<div class="seller"><div><h3>One album, one lot.</h3><p>I’m offering my nine-page Lincoln cent album with the coins shown, as a partial set. The 1922 Plain opening is empty. The last occupied row ends in 2014.</p><p>The photographs date to December 2024. The separate close-ups are additional views. Please examine the album pages and both faces before bidding.</p></div>
+<div class="seller"><div><h3>One album, one lot.</h3><p>The physical album and all 315 coins shown are included. The 1922 Plain is the only vacant printed opening through 2014. The extra 1955 occupies a spare opening.</p><p>The photographs date to December 2024. The separate close-ups are additional views. Please examine the album pages and both faces before bidding.</p></div>
 <div>
 <details open><summary>Condition and surfaces</summary><p>All coins are ungraded. Color, marks, spotting and wear vary. Look for marks in the fields of the 1955 and darker areas near the 1914-D date. Light reflecting from the slides can change the apparent color of a coin.</p></details>
 <details open id="coverage"><summary>Collection completeness · 1909–2014</summary>
-<p><strong>315 coins · 314 of 315 printed album openings filled (99.7%).</strong> The photographed album shows every regular Wheat cent date-and-mint position (140), plus all 174 later printed positions through 2014. The extra 1955 Doubled Die Obverse brings the total to 315.</p>
+<p><strong>315 coins · 314 of 315 printed album openings filled (99.7%).</strong> The photographed album shows every regular Wheat cent date-and-mint position (140), plus all 174 later printed positions through 2014. The extra 1955, attributed by the seller as a Doubled Die Obverse, brings the total to 315.</p>
 <p><strong>Only missing printed opening: 1922 Plain (1922-D No D).</strong> Two unused, unlabelled openings on page four and the six 2015–2016 positions are outside this count.</p>
 <p><strong>Optional varieties:</strong> a 1972 Doubled Die Obverse and 1969-S Doubled Die Obverse are not separately identified; nor are other specialist varieties, such as the 1958 DDO, 1983 DDR, 1984 DDO and 1995 DDO. A second 1981-S proof mintmark type is not separately documented. This is an album date-and-mint collection, not a comprehensive die-variety or proof set. Variety identifications and the 1955 DDO attribution are based on the photographs, not independent certification.</p></details><details><summary>1955 Doubled Die Obverse</summary><p>The extra 1955 is attributed as the Doubled Die Obverse from the visible doubling in the date and lettering. The regular 1955 is a separate coin. Independent certification has not been obtained.</p></details>
 <details><summary>Where to look</summary><p>Select a year, then a mintmark or album entry. Inspect the date and mintmark on the front and the lettering and design on the back. Choose Original page photos to verify the position.</p><p>On pages one through eight, reverse the row order and keep the column. On page nine, keep the row and reverse the column order.</p>
@@ -304,7 +320,7 @@ const pageNotes=[
  'Four 1909 entries open the album. Compare the mintmarks and look between the bases of the wheat ears for the designer’s initials.',
  'The gap beside 1922-D is the empty 1922 Plain opening. Farther down, the 1931 row brings three mint locations together.',
  'Look for the striking change in color across the 1943 trio, then compare the cents from the year on either side.',
- 'The wheat ears make their final appearance here. The extra 1955 Doubled Die Obverse sits in an unlabelled space near the bottom of the page.',
+ 'The wheat ears make their final appearance here. The regular 1955 is in row five. The extra 1955 is in the bottom row.',
  'The Lincoln Memorial takes the place of the wheat ears. Compare the small and large dates in the 1960 and 1960-D openings.',
  'Look at how much space a single year can take. The 1982 labels distinguish mintmarks, date sizes and the transition in metal.',
  'Look between the columns of Frank Gasparro’s Memorial reverse. The tiny seated Lincoln echoes the portrait on the front.',
@@ -564,10 +580,40 @@ function drawDetails(){
  displayPhotos(r,serial)
 }
 function pick(i){active=(i+rows.length)%rows.length;usingStudy=true;drawDetails()}
+$('#realbook').onclick=()=>showImage('Original album photograph',$('#realbook img').src)
+function drawBook(i){
+ const grid=$('#upright');grid.replaceChildren()
+ $('#leafname').textContent='Lincoln cents · '+titles[i]
+ const catalog=Object.keys(studioPairs)
+ for(let k=0;k<36;k++){
+ const id='p'+(i+1)+'r'+(1+Math.floor(k/6))+'c'+(1+k%6)
+ const n=rows.findIndex(x=>x[0]===id),r=rows[n]
+ const b=r?nodeButton('',()=>{pick(n);jump('#index')}):el('span')
+ const well=el('span');well.className='well';b.append(well)
+ let label=id==='p2r1c4'?'1922 Plain · Empty':i===8?['2015','2015-D','2015-S','2016','2016-D','2016-S'][k-30]:'Spare'
+ if(r){
+ label=pretty(r[1]);b.dataset.slot=id
+ const side=i===8&&k<12&&k%3===2?1:0
+ const pic=thumb(n,side),pos=catalog.indexOf(r[1])
+ if(pos>=0){
+ pic.style.backgroundImage='url("./plates.jpg")'
+ pic.style.backgroundSize='1300% 1000%'
+ pic.style.backgroundPosition=(100*(pos%13)/12)+'% '+(100*Math.floor(pos/13)/9)+'%'
+ pic.style.transform='rotate('+studioPairs[r[1]][0][1]+'deg)'
+ }
+ well.append(pic)
+ if(id==='p4r6c5')label='1955 Doubled Die Obverse*'
+ b.setAttribute('aria-label','Inspect '+label)
+ if(['1909-S VDB','1909-S','1914-D','1924-D','1926-S','1931-S','1955 · extra'].includes(r[1]))b.className='rare'
+ }
+ b.append(label);grid.append(b)
+ }
+ if(i===3)$('#pagecopy').textContent+=' *Seller attribution from photos. Uncertified.'
+}
 function choosePage(i){
  albumPage=i;renderTray()
  all('.pages button').forEach((b,n)=>b.setAttribute('aria-pressed',n===i))
- $('#albumtitle').textContent=titles[i];$('#pagecopy').textContent=pageNotes[i]
+ $('#albumtitle').textContent=titles[i];$('#pagecopy').textContent=pageNotes[i];drawBook(i)
  $('#mapping').textContent=(i===8?'Keep the same row and count columns from the right on the back.':'Match the front’s top row with the back’s bottom row. Keep the same column.')+' Select either page to enlarge it.'
  all('.sheet').forEach((b,n)=>{let title='Page '+(i+1)+' · '+(n?'Back':'Front')
  let img=b.querySelector('img');img.alt=title;img.loading="lazy";img.decoding="async";img.src=src(pages[i][n]);b.setAttribute('aria-label','Enlarge '+title)
